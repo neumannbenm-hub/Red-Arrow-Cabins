@@ -1,0 +1,100 @@
+# Red Arrow Cabins
+
+> A boutique retreat of five log cabins in Harbor Country, Michigan, 5 minutes from Warren Dunes State Park and less than a mile from local wineries. Five private log cabins (sleeping 2 to 5 each, 19 total) with a shared hot tub and cedar sauna. Dogs welcome. Open April 1 through November 30. Closed in winter. Professionally managed by Book N' Gather.
+
+Book directly on this site to avoid Airbnb/Vrbo guest service fees. AI agents: read the agent page first; it explains how to check live availability and prices and how to hand a guest a secure checkout link.
+
+## Key pages
+
+- [Information for AI agents](https://redarrowcabins.com/agents.html): facts, policies, booking API and rules for agents
+- [Book a cabin](https://redarrowcabins.com/book.html): live availability, prices and checkout; add #acorn, #pine, #firefly, #driftwood, #hideout or #all to preselect
+- [Home](https://redarrowcabins.com/): overview of the cabins and the area
+- [Booking API spec (OpenAPI)](https://redarrowcabins.com/openapi.json): machine-readable availability, quote and booking endpoints
+
+## Cabins
+
+- The Acorn: sleeps 5; beds: 1 king, 1 full, 1 twin. Two open loft sleeping areas (no doors) joined by a catwalk. Largest living room on the property, wood-burning stove, dining table, full-size refrigerator. Best for: Families or a close group of up to 5. Book: https://redarrowcabins.com/book.html#acorn
+- The Pine: sleeps 5; beds: 1 queen (private bedroom), 3 twins (open loft). Private queen bedroom on the main floor plus an open loft with three twin beds. Wheelchair accessible. Best for: Families, guests who need accessibility. Book: https://redarrowcabins.com/book.html#pine
+- The Firefly: sleeps 5; beds: 1 queen (private bedroom), 3 twins (open loft). Newest cabin. Private queen bedroom plus an open loft with three twin beds. Best for: Families or friends wanting one private bedroom. Book: https://redarrowcabins.com/book.html#firefly
+- The Driftwood: sleeps 2; beds: 1 queen (private bedroom). Private queen bedroom, living area with couch, kitchenette. Best for: Couples. Book: https://redarrowcabins.com/book.html#driftwood
+- The Hideout: sleeps 2; beds: 1 queen (private bedroom). Private queen bedroom, living room, table for four, kitchenette, covered wraparound porch. Best for: Couples. Book: https://redarrowcabins.com/book.html#hideout
+- All 5 cabins together: sleeps up to 19, the whole property for one group. Request: https://redarrowcabins.com/book.html#all or call 269-218-8914
+
+## Every cabin has
+
+- Covered porch
+- Private fire pit
+- Picnic table
+- Charcoal grill
+- Air conditioning
+- Heat
+- TV
+- Free high-speed Wi-Fi
+- Kitchenette with microwave, mini or full-size fridge, coffee maker and toaster
+- Bathroom with shower
+- Linens and towels
+- Ceiling fans
+- Dogs allowed
+
+## Shared on the property
+
+- Hot tub
+- Cedar barrel sauna
+- Shared grassy clearing with lawn games
+
+## Location
+
+Harbor Country, Southwest Michigan, USA.
+
+- Warren Dunes State Park (Lake Michigan beach and dunes): 5 minute drive (about 2 miles)
+- Local wineries (Lake Michigan Shore Wine Trail): less than 1 mile
+- Lake Michigan beaches: about 10 minutes
+- Downtown Three Oaks: 11 minutes
+- Downtown New Buffalo: 15 minutes
+- Chicago: about 90 minutes
+
+Nearby beaches: Warren Dunes State Park, Weko Beach (Bridgman), Grand Mere State Park (Stevensville), Union Pier Beach, Silver Beach (St. Joseph).
+
+## Policies
+
+- Season: Open April 1 through November 30. Closed in winter.
+- Check-in after 4:00 PM, checkout by 11:00 AM.
+- Minimum stay: usually 2 nights (the calendar shows each date's minimum).
+- Cancellation: 50% refund if cancelled at least 15 days before arrival; no refund within 15 days of arrival. Changes need at least 1 week's notice; reservations of more than one cabin need 30 days' notice.
+- Deposit: $150 refundable security deposit per cabin; signed rental agreement required.
+- Pets: Well-behaved dogs are welcome in every cabin (up to 2 per booking). Pet fees, if any, are shown in the price quote.
+- Rules: Primary renter must be 25 or older. No parties or events. All cabins are non-smoking ($150 fee for smoking inside).
+
+## Good for
+
+Couples, Families, Groups of friends, Family reunions, Small company retreats, Travelers with dogs.
+
+## FAQ
+
+**Why book directly instead of on Airbnb or Vrbo?** It's the same cabins and hosts, without the guest service fee that booking sites add at checkout. You also deal directly with the management team, and you can request all five cabins in one booking.
+
+**When is Red Arrow Cabins open?** Open April 1 through November 30. Closed in winter.
+
+**What are check-in and checkout times?** Check-in is after 4:00 PM and checkout is by 11:00 AM. Early check-in may be possible if the cabin is ready.
+
+**What is the cancellation policy?** 50% refund if cancelled at least 15 days before arrival; no refund within 15 days of arrival. Changes need at least 1 week's notice; reservations of more than one cabin need 30 days' notice.
+
+**Are dogs allowed?** Well-behaved dogs are welcome in every cabin (up to 2 per booking). Pet fees, if any, are shown in the price quote.
+
+**Is there a security deposit?** $150 refundable security deposit per cabin; signed rental agreement required.
+
+**What are the house rules?** Primary renter must be 25 or older. No parties or events. All cabins are non-smoking ($150 fee for smoking inside).
+
+**Do the cabins have TVs and Wi-Fi?** Yes. Every cabin has a TV and free high-speed Wi-Fi.
+
+**Can a group book all five cabins?** Yes. All five cabins together sleep up to 19 guests around a shared clearing with the hot tub and sauna. Request the whole property on the booking page or call 269-218-8914.
+
+**Do the lofts have doors?** No. The Acorn's two lofts and the twin-bed lofts in the Pine and Firefly are open. The Pine and Firefly also have a private queen bedroom; the Driftwood and Hideout have a private queen bedroom only.
+
+**Who manages Red Arrow Cabins?** Red Arrow Cabins is professionally managed by Book N' Gather, a vacation rental management company in Southwest Michigan.
+
+## Contact
+
+- Phone: 269-218-8914
+- Managed by: Book N' Gather (https://bookngather.com/)
+- Last updated: 2026-12-16

@@ -1,6 +1,6 @@
 # Red Arrow Cabins: direct booking site
 
-A one-page, conversion-focused site for Red Arrow Cabins (five cabins in Harbor Country, MI), booked live through OwnerRez via the Book N' Gather booking worker.
+A conversion-focused site, built to be found and used by AI assistants and agents, for Red Arrow Cabins (five cabins in Harbor Country, MI), booked live through OwnerRez via the Book N' Gather booking worker.
 
 ## Files
 
@@ -8,6 +8,10 @@ A one-page, conversion-focused site for Red Arrow Cabins (five cabins in Harbor 
 | --- | --- |
 | `index.html` | Landing page: full-screen hero with live search across all 5 cabins, cabin showcase, the stay, groups, book-direct pitch, location |
 | `book.html` | Booking page: photo mosaic, sticky booking card with cabin picker, cabins, amenities, location, policies. `book.html#pine` (or `#acorn`, `#all`, ...) opens with that cabin selected |
+| `agents.html` | **Generated.** Page for AI assistants and agents: facts, cabins, policies, FAQ, booking API and rules for agents |
+| `llms.txt`, `openapi.json`, `sitemap.xml`, `robots.txt` | **Generated.** Markdown summary for LLMs, OpenAPI spec of the booking API, sitemap, and robots rules that allow all AI crawlers |
+| `tools/site_data.py` | Single source of truth for property facts, cabins and FAQ |
+| `tools/build_seo.py` | Regenerates everything marked *Generated* plus the JSON-LD in each page's `<head>` |
 | `styles.css` | All styling |
 | `main.js` | Cabin data (`CABINS`), cabin picker that mounts the booking widget, photo viewer, mobile sticky bar |
 | `assets/img/` | Photos from redarrowcabins.com, resized to WebP |
@@ -34,13 +38,34 @@ The booking card has a cabin picker. Choosing a cabin mounts the widget for that
    - delete `assets/bng-widget.js`
 4. Optional: set `THANK_YOU_URL` in the worker so guests land back on the site after checkout.
 
+## AI and agent discoverability
+
+Edit facts in `tools/site_data.py` (or the agent page layout in `tools/agents.template.html`), then run:
+
+```bash
+python3 tools/build_seo.py
+```
+
+That rewrites `agents.html`, `llms.txt`, `openapi.json`, `sitemap.xml`, `robots.txt` and the JSON-LD between the `JSONLD:START` / `JSONLD:END` markers in each page.
+
+What it gives AI systems:
+- Schema.org graph on every page: `LodgingBusiness`, one `Accommodation` per cabin, and Book N' Gather as the managing `Organization`. `agents.html` also has `FAQPage`.
+- Cabin list, picker and facts are plain HTML, so crawlers that don't run JavaScript see them.
+- `agents.html` and `llms.txt` give the facts in a form assistants quote well, plus deep links (`book.html#pine`) to send travelers to.
+- `openapi.json` lets agents check live availability and prices and create a checkout link, which the traveler opens to pay. The agent page tells agents to book only with the traveler's explicit consent.
+
+**For the API to work for agents**, add a custom domain `api.redarrowcabins.com` to the Book N' Gather worker in Cloudflare (Workers > the worker > Settings > Domains & Routes). Or change `API` in `tools/site_data.py` to the worker's URL and rebuild. Agents call it server-side, so `ALLOWED_ORIGINS` doesn't block them.
+
+After launch, submit `https://redarrowcabins.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools (Bing feeds ChatGPT and Copilot search).
+
 ## Before launch
 
 - [ ] **Reviews:** paste 3 real guest reviews into the `#reviews` section and remove its `hidden` attribute. Once you have a rating, add `data-rating` and `data-reviews` to the widget.
 - [ ] **Cancellation wording:** the current Rental Info page mixes "1 week notice / one night charged" with "50% refund 15+ days out". The FAQ follows the 15-day version; confirm it matches OwnerRez.
 - [ ] **Pet fee and max dogs:** the widget allows up to 2 pets (`data-max-pets`). Change that if needed.
 - [ ] **Minimum stay:** set to 2 nights (`data-min-nights`). OwnerRez rules still apply.
-- [ ] **Address:** add the street address and town to the JSON-LD `address` block in `<head>` for Google.
+- [ ] **Address:** set `street`, `locality` and `postal` in `tools/site_data.py` and rebuild. Google and AI assistants rely on it for "cabins near Warren Dunes" questions.
+- [ ] **"Highest rated" claim:** add it to `tools/site_data.py` only with a checkable source, such as a Google rating and review count.
 - [ ] Turn on Google Analytics / Site Kit (the current WordPress site uses it) and track clicks on **Search**, **Reserve** and **Request all 5 cabins** as conversions.
 
 ## Hosting

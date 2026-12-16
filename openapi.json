@@ -1,0 +1,661 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Red Arrow Cabins booking API",
+    "version": "1.0.0",
+    "description": "Live availability, prices and checkout links for Red Arrow Cabins, served by Book N' Gather's OwnerRez booking service. Read-only endpoints are safe to call. POST /api/book creates a reservation quote that holds the dates and returns a checkout link the guest must open to pay; call it only after the guest has explicitly confirmed the cabin, dates, guest count and total. Agents must never enter payment details. Usage rules: https://redarrowcabins.com/agents.html",
+    "contact": {
+      "name": "Book N' Gather",
+      "url": "https://bookngather.com/"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.redarrowcabins.com"
+    }
+  ],
+  "paths": {
+    "/api/properties": {
+      "get": {
+        "operationId": "listCabins",
+        "summary": "List the five cabins with ids, capacity and photo",
+        "parameters": [
+          {
+            "name": "scope",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "collection:red-arrow"
+              ]
+            },
+            "description": "Always collection:red-arrow for Red Arrow Cabins."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Cabins",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "properties": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "description": "OwnerRez property id"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "bedrooms": {
+                            "type": "integer"
+                          },
+                          "bathrooms": {
+                            "type": "number"
+                          },
+                          "max_guests": {
+                            "type": "integer"
+                          },
+                          "max_pets": {
+                            "type": "integer"
+                          },
+                          "photo": {
+                            "type": "string"
+                          },
+                          "url": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/search": {
+      "get": {
+        "operationId": "searchAvailability",
+        "summary": "Price every cabin for a stay; available ones first, cheapest first",
+        "parameters": [
+          {
+            "name": "scope",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "collection:red-arrow"
+              ]
+            },
+            "description": "Always collection:red-arrow for Red Arrow Cabins."
+          },
+          {
+            "name": "arrival",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Check-in date, YYYY-MM-DD"
+          },
+          {
+            "name": "departure",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Checkout date, YYYY-MM-DD"
+          },
+          {
+            "name": "adults",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 2
+            }
+          },
+          {
+            "name": "children",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "name": "pets",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2,
+              "default": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Results",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "allOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "property": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "integer",
+                                    "description": "OwnerRez property id"
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "bedrooms": {
+                                    "type": "integer"
+                                  },
+                                  "bathrooms": {
+                                    "type": "number"
+                                  },
+                                  "max_guests": {
+                                    "type": "integer"
+                                  },
+                                  "max_pets": {
+                                    "type": "integer"
+                                  },
+                                  "photo": {
+                                    "type": "string"
+                                  },
+                                  "url": {
+                                    "type": "string"
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "available": {
+                                "type": "boolean"
+                              },
+                              "reason": {
+                                "type": "string",
+                                "description": "Why it is unavailable, when available is false"
+                              },
+                              "total": {
+                                "type": "number",
+                                "description": "Total in USD including fees and taxes"
+                              },
+                              "nights": {
+                                "type": "integer"
+                              },
+                              "avg_nightly": {
+                                "type": "number"
+                              },
+                              "charges": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "label": {
+                                      "type": "string"
+                                    },
+                                    "amount": {
+                                      "type": "number"
+                                    },
+                                    "type": {
+                                      "type": "string"
+                                    }
+                                  }
+                                }
+                              },
+                              "security_deposit": {
+                                "type": "number"
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/alternatives": {
+      "get": {
+        "operationId": "suggestNearbyDates",
+        "summary": "When requested dates are full, find the closest open stays of the same length",
+        "parameters": [
+          {
+            "name": "scope",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "collection:red-arrow"
+              ]
+            },
+            "description": "Always collection:red-arrow for Red Arrow Cabins."
+          },
+          {
+            "name": "arrival",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Check-in date, YYYY-MM-DD"
+          },
+          {
+            "name": "departure",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Checkout date, YYYY-MM-DD"
+          },
+          {
+            "name": "adults",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 2
+            }
+          },
+          {
+            "name": "children",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "name": "pets",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2,
+              "default": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Alternatives",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "alternatives": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "property": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer",
+                                "description": "OwnerRez property id"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "bedrooms": {
+                                "type": "integer"
+                              },
+                              "bathrooms": {
+                                "type": "number"
+                              },
+                              "max_guests": {
+                                "type": "integer"
+                              },
+                              "max_pets": {
+                                "type": "integer"
+                              },
+                              "photo": {
+                                "type": "string"
+                              },
+                              "url": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "arrival": {
+                            "type": "string"
+                          },
+                          "departure": {
+                            "type": "string"
+                          },
+                          "shift": {
+                            "type": "integer"
+                          },
+                          "total": {
+                            "type": "number"
+                          },
+                          "avg_nightly": {
+                            "type": "number"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/calendar": {
+      "get": {
+        "operationId": "getCabinCalendar",
+        "summary": "Booked nights and nightly rates/minimum stays for one cabin",
+        "parameters": [
+          {
+            "name": "scope",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "collection:red-arrow"
+              ]
+            },
+            "description": "Always collection:red-arrow for Red Arrow Cabins."
+          },
+          {
+            "name": "property_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Calendar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "blocked": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "format": "date"
+                      },
+                      "description": "Booked nights"
+                    },
+                    "rates": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": {
+                          "r": {
+                            "type": "number",
+                            "description": "Nightly rate"
+                          },
+                          "m": {
+                            "type": "integer",
+                            "description": "Minimum nights"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/quote": {
+      "post": {
+        "operationId": "getQuote",
+        "summary": "Exact price for one cabin and stay (nothing is saved)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "scope",
+                  "property_id",
+                  "arrival",
+                  "departure"
+                ],
+                "properties": {
+                  "scope": {
+                    "type": "string",
+                    "enum": [
+                      "collection:red-arrow"
+                    ]
+                  },
+                  "property_id": {
+                    "type": "integer"
+                  },
+                  "arrival": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "departure": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "adults": {
+                    "type": "integer",
+                    "default": 2
+                  },
+                  "children": {
+                    "type": "integer",
+                    "default": 0
+                  },
+                  "pets": {
+                    "type": "integer",
+                    "default": 0
+                  },
+                  "discount_code": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Quote",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "available": {
+                      "type": "boolean"
+                    },
+                    "reason": {
+                      "type": "string",
+                      "description": "Why it is unavailable, when available is false"
+                    },
+                    "total": {
+                      "type": "number",
+                      "description": "Total in USD including fees and taxes"
+                    },
+                    "nights": {
+                      "type": "integer"
+                    },
+                    "avg_nightly": {
+                      "type": "number"
+                    },
+                    "charges": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "label": {
+                            "type": "string"
+                          },
+                          "amount": {
+                            "type": "number"
+                          },
+                          "type": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "security_deposit": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/book": {
+      "post": {
+        "operationId": "createCheckoutLink",
+        "summary": "Hold the dates and get a secure checkout link for the guest (requires explicit guest consent)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "scope",
+                  "property_id",
+                  "arrival",
+                  "departure",
+                  "guest"
+                ],
+                "properties": {
+                  "scope": {
+                    "type": "string",
+                    "enum": [
+                      "collection:red-arrow"
+                    ]
+                  },
+                  "property_id": {
+                    "type": "integer"
+                  },
+                  "arrival": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "departure": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "adults": {
+                    "type": "integer",
+                    "default": 2
+                  },
+                  "children": {
+                    "type": "integer",
+                    "default": 0
+                  },
+                  "pets": {
+                    "type": "integer",
+                    "default": 0
+                  },
+                  "discount_code": {
+                    "type": "string"
+                  },
+                  "guest": {
+                    "type": "object",
+                    "required": [
+                      "first_name",
+                      "last_name",
+                      "email"
+                    ],
+                    "properties": {
+                      "first_name": {
+                        "type": "string"
+                      },
+                      "last_name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string",
+                        "format": "email"
+                      },
+                      "phone": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Checkout link",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "checkout_url": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "quote_id": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

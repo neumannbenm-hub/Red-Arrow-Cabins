@@ -85,31 +85,7 @@
   const slot = $("#widget-slot");
   let current = null;
 
-  // ---- Cabin list (content column) ----
-  $("#cabin-list").innerHTML = CABINS.map((c) => `
-    <article class="cabin" data-key="${c.key}">
-      <img src="${img(c.img)}" alt="${c.name}" loading="lazy">
-      <div class="cabin-b">
-        <div class="cabin-t"><h3>${c.name}</h3><span class="pill">Sleeps ${c.sleeps}</span></div>
-        <p class="beds">${c.beds}</p>
-        <p>${c.note}</p>
-        <ul class="tags">${c.tags.concat("Dogs OK").map((t) => `<li>${t}</li>`).join("")}</ul>
-      </div>
-      <button class="btn btn-sm sel" data-select="${c.key}">Select</button>
-    </article>`).join("") + `
-    <article class="cabin cabin-all" data-key="all">
-      <div class="cabin-b">
-        <div class="cabin-t"><h3>All 5 cabins</h3><span class="pill">Sleeps 19</span></div>
-        <p>The whole property for your group: reunions, friends' weekends and small company retreats.</p>
-      </div>
-      <button class="btn btn-sm btn-red sel" data-select="all">Select</button>
-    </article>`;
-
-  // ---- Picker (booking column) ----
-  $("#picker").innerHTML = CABINS.concat(ALL).map((c) => `
-    <button role="radio" aria-checked="false" data-select="${c.key}">
-      <b>${c.name.replace(/^The /, "")}</b><span>Sleeps ${c.sleeps}</span>
-    </button>`).join("");
+  // Cabin list and picker markup live in book.html (so crawlers and AI agents can read them).
 
   function select(key, scroll) {
     if (current === key) { if (scroll) toBook(); return; }
