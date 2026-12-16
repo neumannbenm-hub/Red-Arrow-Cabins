@@ -35,7 +35,34 @@
 
   const $ = (s) => document.querySelector(s);
   const img = (n) => `assets/img/${n}.webp`;
+  document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
+
+  // ================= HOME PAGE =================
+  const search = $("#search");
+  if (search) {
+    const go = () => {
+      search.scrollIntoView({ behavior: "smooth", block: "center" });
+      search.classList.remove("pulse"); void search.offsetWidth; search.classList.add("pulse");
+    };
+    document.addEventListener("click", (e) => { if (e.target.closest("[data-search]")) { e.preventDefault(); go(); } });
+
+    // Give search results a solid panel so they don't sit on the hero photo.
+    const host = search.querySelector("[data-bng-booking]");
+    const watch = () => {
+      if (!host.shadowRoot) return setTimeout(watch, 100);
+      const update = () => search.classList.toggle("has-results", !!host.shadowRoot.querySelector(".meta, .empty, .err, .cards"));
+      new MutationObserver(update).observe(host.shadowRoot, { childList: true, subtree: true });
+      update();
+    };
+    watch();
+
+    const bar = $("#mbar");
+    new IntersectionObserver(([en]) => bar.classList.toggle("show", !en.isIntersecting)).observe(search);
+  }
+
+  // ================= BOOK PAGE =================
   const book = $("#book");
+  if (book) {
   const slot = $("#widget-slot");
   let current = null;
 
@@ -123,7 +150,14 @@
     n.focus(); select(n.dataset.select, false); e.preventDefault();
   });
 
-  select("acorn", false);
+  const fromHash = () => {
+    const k = location.hash.slice(1);
+    if (k === "all" || CABINS.some((c) => c.key === k)) { select(k, false); return true; }
+    return false;
+  };
+  if (!fromHash()) select("acorn", false);
+  else requestAnimationFrame(() => book.scrollIntoView({ block: "start" }));
+  window.addEventListener("hashchange", () => { if (fromHash()) toBook(); });
 
   // ---- Mobile sticky bar: show once the booking card is off screen ----
   const bar = $("#mbar");
@@ -145,6 +179,5 @@
     if (e.key === "ArrowLeft") { go(idx() - 1); e.preventDefault(); }
   });
   $("#viewer-count").textContent = `${PHOTOS.length} photos`;
-
-  document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
+  }
 }
