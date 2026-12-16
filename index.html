@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Red Arrow Cabins | Harbor Country Cabin Rentals near Warren Dunes, MI</title>
-  <meta name="description" content="Five cozy log cabins in Harbor Country, Michigan, 5 minutes from Warren Dunes and less than a mile from local wineries. Shared hot tub and sauna, dogs welcome. Book one cabin or all five, direct with no booking-site fees.">
+  <meta name="description" content="Five log cabins in Harbor Country, Michigan, 5 minutes from Warren Dunes and less than a mile from wineries. Hot tub, sauna, TVs, fast Wi-Fi, dogs welcome. Book one cabin or all five, direct with no booking-site fees.">
   <link rel="canonical" href="https://redarrowcabins.com/">
   <link rel="icon" href="assets/img/logo.webp">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://redarrowcabins.com/">
-  <meta property="og:title" content="Red Arrow Cabins | A private cabin retreat in Harbor Country">
-  <meta property="og:description" content="Five log cabins 5 minutes from Warren Dunes. Hot tub, sauna, fire pits, dogs welcome. Book direct.">
+  <meta property="og:title" content="Red Arrow Cabins | Five cabins near Warren Dunes">
+  <meta property="og:description" content="Log cabins 5 minutes from Warren Dunes. Hot tub, sauna, fire pits, dogs welcome. Book direct and skip the service fees.">
   <meta property="og:image" content="https://redarrowcabins.com/assets/img/og-image.jpg">
-  <meta name="theme-color" content="#1f3a2e">
+  <meta name="theme-color" content="#17352a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
   <link rel="preload" as="image" href="assets/img/hero-cabins-clearing.webp">
   <link rel="stylesheet" href="styles.css">
 
@@ -45,352 +45,269 @@
 </head>
 <body>
 
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-tub" viewBox="0 0 24 24"><path d="M3 12h18v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5v-3zM6 12V6a2 2 0 0 1 4 0M7 20l-1 2m11-2 1 2M14 4c0 1-1 1-1 2s1 1 1 2m3-4c0 1-1 1-1 2s1 1 1 2"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 16c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 20c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M12 3l6 9H6z"/></symbol>
+    <symbol id="i-dog" viewBox="0 0 24 24"><path d="M10 5.2C10 3.9 8.9 3 7.6 3 6 3 5 4.4 4.5 6L3 10l3 1 1-2v4a7 7 0 0 0 14 0V9l1 2 3-1-1.5-4C19 4.4 18 3 16.4 3 15.1 3 14 3.9 14 5.2"/><circle cx="10" cy="11" r=".6"/><circle cx="14" cy="11" r=".6"/><path d="M11 15h2l-1 1.5z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></symbol>
+    <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .5 2 1.5 3 2.5 3-1-3 0-6 0-8zM4 21h16M6 18l12 3M18 18 6 21"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10.5 10.5 0 0 1 14 0M8.5 15.5a5.5 5.5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></symbol>
+    <symbol id="i-tv" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="13" rx="2"/><path d="M8 21h8M12 18v3"/></symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M4.9 6.5l14.2 11M4.9 17.5l14.2-11M9 4l3 2 3-2M9 20l3-2 3 2"/></symbol>
+    <symbol id="i-grill" viewBox="0 0 24 24"><path d="M4 9h16a8 8 0 0 1-16 0zM8 17l-2 5M16 17l2 5M9 6c0-1 1-1 1-2m4 2c0-1 1-1 1-2"/></symbol>
+    <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 2v3m4-3v3"/></symbol>
+    <symbol id="i-bed" viewBox="0 0 24 24"><path d="M2 19v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8M2 15h20M6 9V6a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v3"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M5 9.5V20h14V9.5M10 20v-5h4v5"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9m-3 3 2 2m-5 1 2 2"/></symbol>
+    <symbol id="i-wine" viewBox="0 0 24 24"><path d="M8 3h8l-.5 6a3.5 3.5 0 0 1-7 0zM12 12.5V20M8 21h8"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.5 8 11 4.6-1.5 8-6 8-11V5l-8-3z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  </defs>
+</svg>
+
 <a class="skip" href="#book">Skip to booking</a>
 
+<div class="promo">
+  <svg class="i"><use href="#i-tag"/></svg>
+  <span><b>Book direct and save.</b> No Airbnb or Vrbo service fees on any cabin.</span>
+</div>
+
 <header class="nav">
-  <div class="container nav-inner">
+  <div class="wrap nav-in">
     <a class="logo" href="#top" aria-label="Red Arrow Cabins home">
-      <img src="assets/img/logo.webp" alt="" width="40" height="40">
-      <span>Red Arrow <em>Cabins</em></span>
+      <img src="assets/img/logo.webp" alt="" width="44" height="44">
+      <span>Red Arrow Cabins</span>
     </a>
     <nav class="links" aria-label="Main">
-      <a href="#cabins">The cabins</a>
-      <a href="#groups">Groups</a>
-      <a href="#area">The area</a>
-      <a href="#faq">FAQ</a>
-      <a href="tel:2692188914">269-218-8914</a>
+      <a href="#cabins">Cabins</a>
+      <a href="#amenities">Amenities</a>
+      <a href="#location">Location</a>
+      <a href="#policies">Policies</a>
     </nav>
-    <a class="btn btn-sm btn-red" href="#book" data-book>Book now</a>
+    <a class="nav-phone" href="tel:2692188914"><svg class="i"><use href="#i-phone"/></svg>269-218-8914</a>
+    <a class="btn btn-red btn-sm" href="#book" data-book><span class="long">Check availability</span><span class="short">Book now</span></a>
   </div>
 </header>
 
-<main id="top">
+<main id="top" class="wrap">
 
-  <!-- HERO: promise + live booking search above the fold -->
-  <section class="hero">
-    <img class="hero-bg" src="assets/img/hero-cabins-clearing.webp" alt="The five Red Arrow log cabins around a wooded clearing in fall" fetchpriority="high">
-    <div class="container hero-inner">
-      <p class="eyebrow light">Harbor Country &middot; Southwest Michigan</p>
-      <h1>Five cozy cabins in the woods,<br><span>5 minutes from Warren Dunes.</span></h1>
-      <p class="lede">Book one for a weekend away, or reserve all five for a private group retreat. Hot tub, sauna and fire pits included. Dogs welcome.</p>
+  <!-- Title -->
+  <section class="title">
+    <h1>Five log cabins in the woods, 5 minutes from Warren Dunes</h1>
+    <p class="sub">
+      <span><svg class="i"><use href="#i-pin"/></svg>Harbor Country, Michigan</span>
+      <span>Hot tub &amp; sauna</span>
+      <span>Dogs welcome</span>
+      <span>Open April 1 &ndash; November 30</span>
+    </p>
+  </section>
 
-      <div class="hero-book" id="book">
+  <!-- Photo mosaic -->
+  <section class="mosaic" aria-label="Photos">
+    <button class="m0" data-photo="0"><img src="assets/img/hero-cabins-clearing.webp" alt="The five log cabins around a wooded clearing in fall" fetchpriority="high"></button>
+    <button class="m1" data-photo="1"><img src="assets/img/hot-tub-sauna.webp" alt="Barrel sauna and hot tub surrounded by trees"></button>
+    <button class="m2" data-photo="2"><img src="assets/img/acorn-living.webp" alt="Acorn Cabin living room with sectional sofa"></button>
+    <button class="m3" data-photo="3"><img src="assets/img/fire-pit-yard.webp" alt="Fire pit and picnic table in a wooded yard"></button>
+    <button class="m4" data-photo="4"><img src="assets/img/firefly-loft.webp" alt="Loft bedroom with three twin beds"></button>
+    <button class="all" data-photo="0"><svg class="i"><use href="#i-grid"/></svg>Show all photos</button>
+  </section>
+
+  <div class="layout">
+
+    <!-- LEFT: content -->
+    <div class="content">
+
+      <!-- Highlights -->
+      <ul class="highlights">
+        <li><svg class="i"><use href="#i-tub"/></svg><div><b>Hot tub &amp; cedar sauna</b><span>Shared by guests and included with every stay.</span></div></li>
+        <li><svg class="i"><use href="#i-wave"/></svg><div><b>5 minutes to Warren Dunes</b><span>Lake Michigan beaches, dunes and trails, and wineries less than a mile away.</span></div></li>
+        <li><svg class="i"><use href="#i-dog"/></svg><div><b>Bring the dog</b><span>Well-behaved pups are welcome in every cabin.</span></div></li>
+        <li><svg class="i"><use href="#i-users"/></svg><div><b>Room for the whole group</b><span>Book one cabin, or all five for up to 19 guests.</span></div></li>
+      </ul>
+
+      <!-- Book direct comparison -->
+      <section class="compare" aria-labelledby="cmp-h">
+        <h2 id="cmp-h">Why book here?</h2>
+        <table>
+          <thead><tr><th></th><th class="us">Book direct</th><th>Airbnb / Vrbo</th></tr></thead>
+          <tbody>
+            <tr><td>Guest service fee</td><td class="us"><b>None</b></td><td>Added at checkout</td></tr>
+            <tr><td>Reserve all 5 cabins in one request</td><td class="us"><svg class="i ok"><use href="#i-check"/></svg></td><td><svg class="i no"><use href="#i-x"/></svg></td></tr>
+            <tr><td>Same cabins, same hosts</td><td class="us"><svg class="i ok"><use href="#i-check"/></svg></td><td><svg class="i ok"><use href="#i-check"/></svg></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- About -->
+      <section class="block">
+        <h2>Beach days, fireside nights</h2>
+        <p>Red Arrow Cabins is a boutique five-cabin retreat tucked into the Harbor Country woods. Wake up to trees outside every window, take your coffee to the covered porch, spend the day on the dunes or touring tasting rooms, then come back for dinner on the grill and a night around your own fire pit.</p>
+        <p>The cabins sit steps apart around a shared clearing, so friends and families can be together all day and still each have their own place to sleep.</p>
+      </section>
+
+      <!-- Cabins -->
+      <section class="block" id="cabins">
+        <h2>Choose your cabin</h2>
+        <p class="muted">Select a cabin to see its live price and open dates.</p>
+        <div class="cabins" id="cabin-list"><!-- filled from CABINS in main.js --></div>
+      </section>
+
+      <!-- Amenities -->
+      <section class="block" id="amenities">
+        <h2>What every cabin has</h2>
+        <ul class="amen">
+          <li><svg class="i"><use href="#i-wifi"/></svg>High-speed Wi&#8209;Fi</li>
+          <li><svg class="i"><use href="#i-tv"/></svg>TV</li>
+          <li><svg class="i"><use href="#i-snow"/></svg>A/C &amp; heat</li>
+          <li><svg class="i"><use href="#i-fire"/></svg>Private fire pit</li>
+          <li><svg class="i"><use href="#i-grill"/></svg>Charcoal grill</li>
+          <li><svg class="i"><use href="#i-home"/></svg>Covered porch &amp; picnic table</li>
+          <li><svg class="i"><use href="#i-coffee"/></svg>Kitchenette &amp; coffee maker</li>
+          <li><svg class="i"><use href="#i-bed"/></svg>Linens &amp; towels provided</li>
+          <li><svg class="i"><use href="#i-dog"/></svg>Pet friendly</li>
+          <li><svg class="i"><use href="#i-tub"/></svg>Shared hot tub &amp; sauna</li>
+        </ul>
+      </section>
+
+      <!-- Hot tub feature -->
+      <section class="feature">
+        <img src="assets/img/sauna-interior.webp" alt="Cedar interior of the barrel sauna" loading="lazy">
+        <div>
+          <h2>Sauna, then hot tub, then the fire pit</h2>
+          <p>After a day climbing the dunes, warm up in the cedar barrel sauna and sink into the hot tub under the trees. Both are included with every stay.</p>
+        </div>
+      </section>
+
+      <!-- Location -->
+      <section class="block" id="location">
+        <h2>Where you'll be</h2>
+        <p>Harbor Country is Michigan's string of small lake towns just over the Indiana line, about 90 minutes from Chicago: sandy beaches, towering dunes, the Lake Michigan Shore Wine Trail, breweries, orchards and antiques.</p>
+        <ul class="dist">
+          <li><svg class="i"><use href="#i-wave"/></svg><b>Warren Dunes State Park</b><span>5 min</span></li>
+          <li><svg class="i"><use href="#i-wine"/></svg><b>Local wineries</b><span>&lt; 1 mile</span></li>
+          <li><svg class="i"><use href="#i-wave"/></svg><b>Lake Michigan beaches</b><span>10 min</span></li>
+          <li><svg class="i"><use href="#i-pin"/></svg><b>Downtown Three Oaks</b><span>11 min</span></li>
+          <li><svg class="i"><use href="#i-pin"/></svg><b>Downtown New Buffalo</b><span>15 min</span></li>
+        </ul>
+        <p class="muted">Favorite beaches nearby: Warren Dunes, Weko Beach in Bridgman, Grand Mere State Park, Union Pier Beach and Silver Beach in St. Joseph.</p>
+      </section>
+
+      <!--
+        REVIEWS: hidden until real reviews are added. Paste 3 real guest reviews, then remove "hidden".
+        Reviews next to the booking card are the single biggest conversion lift.
+      -->
+      <section class="block" id="reviews" hidden>
+        <h2>What guests say</h2>
+        <div class="reviews">
+          <blockquote><p>Review text</p><footer>Name &middot; Month Year</footer></blockquote>
+          <blockquote><p>Review text</p><footer>Name &middot; Month Year</footer></blockquote>
+        </div>
+      </section>
+
+      <!-- Policies -->
+      <section class="block" id="policies">
+        <h2>Things to know</h2>
+        <div class="rules">
+          <div><h3>Check-in &amp; checkout</h3><p>Check-in after 4:00 PM. Checkout by 11:00 AM. Early check-in when your cabin is ready.</p></div>
+          <div><h3>Deposit</h3><p>$150 refundable security deposit per cabin and a signed rental agreement.</p></div>
+          <!-- Matches the Rental Info page. Confirm wording before launch. -->
+          <div><h3>Cancellation</h3><p>50% refund if you cancel at least 15 days before arrival. No refunds within 15 days. Multi-cabin stays need 30 days' notice.</p></div>
+          <div><h3>House rules</h3><p>Primary renter 25+. No parties or events. Non-smoking ($150 fee).</p></div>
+        </div>
+        <details>
+          <summary>Do the lofts have doors?</summary>
+          <p>The Acorn's two lofts and the twin-bed lofts in the Pine and Firefly are open, with no doors, so they're best for families or close groups. The Pine and Firefly also each have a private queen bedroom. The Driftwood and Hideout have a private queen bedroom only.</p>
+        </details>
+        <details>
+          <summary>Anything to know about the outdoors?</summary>
+          <p>The cabins are in the woods. We keep the cabins and grounds well maintained, but you may come across bugs, ticks, bees or poison ivy, so pack accordingly.</p>
+        </details>
+        <details>
+          <summary>Is checkout secure?</summary>
+          <p>Yes. Payment is handled through OwnerRez's secure checkout. You'll see the full price, with taxes and fees, before you pay anything.</p>
+        </details>
+      </section>
+    </div>
+
+    <!-- RIGHT: sticky booking card -->
+    <aside class="side" id="book" aria-label="Book your stay">
+      <div class="side-in">
+        <p class="pick-h" id="pick-label">Choose a cabin <span>or book all 5 for groups</span></p>
+        <div class="picker" role="radiogroup" aria-label="Choose a cabin" id="picker"><!-- filled by main.js --></div>
+
         <!--
-          Booking widget (Book N' Gather OwnerRez worker).
-          LIVE: 1) add data-api="https://<your-worker>.workers.dev"
-                2) set data-scope to the Red Arrow cabins, e.g. "collection:red-arrow" (define it in the
-                   worker's COLLECTIONS secret) or "ids:<id1>,<id2>,..." with the OwnerRez property ids
-                3) change the widget script src at the bottom of this page to <worker>/widget.js
-          PREVIEW: with no data-api the widget runs on sample prices and shows a "Preview" badge.
+          Booking widget (Book N' Gather OwnerRez worker). main.js mounts it for the selected cabin.
+          LIVE: set data-api below to your worker URL, put the real OwnerRez ids in CABINS in main.js,
+                and load widget.js from the worker (bottom of this page).
+          PREVIEW: with no data-api it shows sample prices.
         -->
-        <div data-bng-booking
-             data-scope="collection:red-arrow"
-             data-accent="#1f3a2e"
-             data-gold="#c8412d"
-             data-soft="#f6f1e7"
+        <div id="widget-slot"
+             data-api=""
+             data-accent="#17352a"
+             data-gold="#c8372d"
+             data-soft="#f3f5f2"
+             data-font="Inter, system-ui, sans-serif"
+             data-heading-font="Bitter, Georgia, serif"
              data-policy="Dogs welcome"
              data-phone="269-218-8914"
              data-direct-note="No Airbnb or Vrbo service fees"
              data-max-pets="2"
-             data-min-nights="2"
-             data-load-fonts="false"></div>
-      </div>
+             data-min-nights="2"></div>
 
-      <ul class="hero-proof">
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>Best rate when you book direct</li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.5 8 11 4.6-1.5 8-6 8-11V5l-8-3z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Secure checkout, no charge until you confirm</li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Open April 1 &ndash; November 30</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- QUICK FACTS -->
-  <section class="facts">
-    <div class="container facts-grid">
-      <div><b>5</b><span>private log cabins</span></div>
-      <div><b>19</b><span>guests when you book all five</span></div>
-      <div><b>5 min</b><span>to Warren Dunes &amp; Lake Michigan</span></div>
-      <div><b>&lt; 1 mi</b><span>to local wineries</span></div>
-    </div>
-  </section>
-
-  <!-- CABINS -->
-  <section class="section" id="cabins">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">The cabins</p>
-        <h2>Pick your cabin. Or take them all.</h2>
-        <p>Every cabin has a covered porch, its own fire pit and picnic table, a charcoal grill, A/C and heat, a TV, high-speed Wi&#8209;Fi and a kitchenette. Linens and towels are provided.</p>
-      </div>
-
-      <div class="cabins">
-        <article class="cabin">
-          <img src="assets/img/acorn-living.webp" alt="The Acorn Cabin living room with sectional sofa and wood-burning stove" loading="lazy">
-          <div class="cabin-body">
-            <div class="cabin-top"><h3>The Acorn</h3><span class="sleeps">Sleeps 5</span></div>
-            <p class="beds">1 king &middot; 1 full &middot; 1 twin</p>
-            <p>The largest living room on the property, with a wood-burning stove and two open lofts joined by a catwalk.</p>
-            <ul class="tags"><li>Wood stove</li><li>Full-size fridge</li><li>Dogs OK</li></ul>
-            <a class="btn btn-block" href="#book" data-book>Check dates</a>
-          </div>
-        </article>
-
-        <article class="cabin">
-          <img src="assets/img/pine-exterior.webp" alt="The Pine Cabin with green roof and covered porch" loading="lazy">
-          <div class="cabin-body">
-            <div class="cabin-top"><h3>The Pine</h3><span class="sleeps">Sleeps 5</span></div>
-            <p class="beds">Private queen bedroom &middot; 3 twins in the loft</p>
-            <p>Our wheelchair-accessible cabin, with a private bedroom downstairs and an open loft for the kids.</p>
-            <ul class="tags"><li>Accessible</li><li>Private bedroom</li><li>Dogs OK</li></ul>
-            <a class="btn btn-block" href="#book" data-book>Check dates</a>
-          </div>
-        </article>
-
-        <article class="cabin">
-          <img src="assets/img/firefly-exterior.webp" alt="The Firefly cabin among fall trees" loading="lazy">
-          <div class="cabin-body">
-            <div class="cabin-top"><h3>The Firefly</h3><span class="sleeps">Sleeps 5</span></div>
-            <p class="beds">Private queen bedroom &middot; 3 twins in the loft</p>
-            <p>Our newest cabin. A private queen bedroom plus a bright loft with three twin beds.</p>
-            <ul class="tags"><li>Brand new</li><li>Private bedroom</li><li>Dogs OK</li></ul>
-            <a class="btn btn-block" href="#book" data-book>Check dates</a>
-          </div>
-        </article>
-
-        <article class="cabin">
-          <img src="assets/img/driftwood-exterior.webp" alt="The Driftwood Cabin with porch and picnic table" loading="lazy">
-          <div class="cabin-body">
-            <div class="cabin-top"><h3>The Driftwood</h3><span class="sleeps">Sleeps 2</span></div>
-            <p class="beds">Queen bed in a private bedroom</p>
-            <p>A couples' hideaway with a cozy living area, couch and kitchenette.</p>
-            <ul class="tags"><li>Couples</li><li>Dogs OK</li></ul>
-            <a class="btn btn-block" href="#book" data-book>Check dates</a>
-          </div>
-        </article>
-
-        <article class="cabin">
-          <img src="assets/img/hideout-exterior.webp" alt="The Hideout Cabin with wraparound porch" loading="lazy">
-          <div class="cabin-body">
-            <div class="cabin-top"><h3>The Hideout</h3><span class="sleeps">Sleeps 2</span></div>
-            <p class="beds">Queen bed in a private bedroom</p>
-            <p>A romantic retreat with a table for four, a kitchenette and a covered wraparound porch.</p>
-            <ul class="tags"><li>Couples</li><li>Dogs OK</li></ul>
-            <a class="btn btn-block" href="#book" data-book>Check dates</a>
-          </div>
-        </article>
-
-        <article class="cabin cabin-all">
-          <div class="cabin-body">
-            <p class="eyebrow light">Private group retreat</p>
-            <h3>Book all 5 cabins</h3>
-            <p>Up to 19 guests, the whole property to yourselves. Hot tub and sauna, five fire pits and a shared clearing for the group.</p>
-            <a class="btn btn-block btn-red" href="#groups">Plan a group stay</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- HOT TUB + SAUNA -->
-  <section class="split">
-    <div class="split-media">
-      <img src="assets/img/hot-tub-sauna.webp" alt="Barrel sauna and hot tub on a gravel pad surrounded by trees" loading="lazy">
-      <img src="assets/img/sauna-interior.webp" alt="Cedar interior of the barrel sauna" loading="lazy">
-    </div>
-    <div class="split-copy">
-      <p class="eyebrow">Included with every stay</p>
-      <h2>Hot tub. Cedar sauna. Repeat.</h2>
-      <p>After a day climbing the dunes, warm up in the barrel sauna, then sink into the hot tub under the trees. Both are shared by guests and included in every stay.</p>
-      <a class="btn" href="#book" data-book>See prices &amp; availability</a>
-    </div>
-  </section>
-
-  <!-- A DAY HERE -->
-  <section class="section unplugged">
-    <div class="container unplugged-grid">
-      <div>
-        <p class="eyebrow">A perfect Harbor Country day</p>
-        <h2>Slow mornings. Beach days. Fireside nights.</h2>
-        <p>Spend the day out on the dunes and in the tasting rooms, then come back to the quiet of the woods. When it's time to stay in, every cabin has a TV and high-speed internet, so you can stream a movie or get some work done.</p>
-      </div>
-      <ol class="day">
-        <li><span>Morning</span>Coffee on your covered porch</li>
-        <li><span>Midday</span>The dunes and Lake Michigan</li>
-        <li><span>Afternoon</span>Tasting rooms down the road</li>
-        <li><span>Evening</span>Grill dinner, then the fire pit</li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- GALLERY -->
-  <section class="gallery" aria-label="Photos">
-    <img src="assets/img/firefly-living.webp" alt="Firefly living area with sofa and kitchenette" loading="lazy">
-    <img src="assets/img/fire-pit-yard.webp" alt="Fire pit and picnic table in a wooded yard in fall" loading="lazy">
-    <img src="assets/img/pine-interior.webp" alt="Pine Cabin barn door and stairs to the loft" loading="lazy">
-    <img src="assets/img/picnic-porch.webp" alt="Cabin porch with picnic table in summer" loading="lazy">
-    <img src="assets/img/firefly-loft.webp" alt="Loft with three twin beds" loading="lazy">
-    <img src="assets/img/hideout-living.webp" alt="Hideout living room" loading="lazy">
-  </section>
-
-  <!-- GROUPS -->
-  <section class="section alt" id="groups">
-    <div class="container groups-grid">
-      <img src="assets/img/cabins-clearing-2.webp" alt="All five cabins around the central clearing" loading="lazy">
-      <div>
-        <p class="eyebrow">Five cabins. One private stay.</p>
-        <h2>Bring everyone. Everyone gets their own cabin.</h2>
-        <p>The cabins sit steps apart around a shared clearing, so the group can be together all day and still have their own place to sleep.</p>
-        <ul class="checks">
-          <li>Friends' wine and beach weekends</li>
-          <li>Family gatherings and reunions</li>
-          <li>Couples traveling together</li>
-          <li>Small company retreats</li>
-        </ul>
-        <div class="group-cta">
-          <!-- Existing OwnerRez inquiry form for whole-property requests -->
-          <a class="btn btn-red btn-lg" href="https://app.ownerrez.com/widgets/a4aec4a4d26940c192b3f935033c1d00?view=form" target="_blank" rel="noopener">Request all 5 cabins</a>
-          <a class="call" href="tel:2692188914">or call 269-218-8914</a>
+        <div class="group" id="group-panel" hidden>
+          <h3>Book all 5 cabins</h3>
+          <p>The whole property for up to 19 guests: five cabins, five fire pits, the hot tub and sauna, all to yourselves.</p>
+          <a class="btn btn-red btn-block" href="https://app.ownerrez.com/widgets/a4aec4a4d26940c192b3f935033c1d00?view=form" target="_blank" rel="noopener">Request your dates</a>
+          <a class="btn btn-ghost btn-block" href="tel:2692188914">Call 269-218-8914</a>
+          <p class="fine">Multi-cabin stays need 30 days' notice to cancel or change.</p>
         </div>
-        <p class="small">Multi-cabin reservations need 30 days' notice to cancel or change.</p>
-      </div>
-    </div>
-  </section>
 
-  <!-- DOGS -->
-  <section class="dogs">
-    <div class="container dogs-inner">
-      <img src="assets/img/dog.webp" alt="Happy Bernese mountain dog" loading="lazy">
-      <div>
-        <h2>Bring the dog.</h2>
-        <p>Well-behaved pups are welcome. Harbor Country's trails, beaches and wide-open yards make it a great trip for four-legged family members too. Add your pets in the guest picker so any pet fee shows in your price.</p>
       </div>
-    </div>
-  </section>
-
-  <!-- AREA -->
-  <section class="section" id="area">
-    <div class="container area-grid">
-      <div>
-        <p class="eyebrow">The area</p>
-        <h2>Close to everything. Feels miles from it all.</h2>
-        <p>Harbor Country is Michigan's string of small lake towns just over the Indiana line: sandy beaches, towering dunes, the Lake Michigan Shore Wine Trail, breweries, orchards and antique shops.</p>
-        <p class="muted">Favorite beaches: Warren Dunes, Weko Beach in Bridgman, Grand Mere State Park, Union Pier Beach and Silver Beach in St. Joseph.</p>
-      </div>
-      <ul class="nearby">
-        <li><b>Warren Dunes State Park</b><span>5 min</span></li>
-        <li><b>Local wineries</b><span>&lt; 1 mile</span></li>
-        <li><b>Lake Michigan beaches</b><span>10 min</span></li>
-        <li><b>Downtown Three Oaks</b><span>11 min</span></li>
-        <li><b>Downtown New Buffalo</b><span>15 min</span></li>
-        <li><b>Galien River County Park</b><span>Nearby</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <!--
-    REVIEWS: hidden until real reviews are added. Paste 3 real guest reviews (first name, month, source),
-    then remove the "hidden" attribute. Reviews are the biggest conversion lift on a direct-booking site.
-  -->
-  <section class="section alt" id="reviews" hidden>
-    <div class="container">
-      <div class="section-head center">
-        <p class="eyebrow">Guest reviews</p>
-        <h2>What guests say</h2>
-      </div>
-      <div class="reviews">
-        <blockquote class="review"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><p>Review text</p><footer>Name &middot; Month Year &middot; Source</footer></blockquote>
-        <blockquote class="review"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><p>Review text</p><footer>Name &middot; Month Year &middot; Source</footer></blockquote>
-        <blockquote class="review"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><p>Review text</p><footer>Name &middot; Month Year &middot; Source</footer></blockquote>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="section" id="faq">
-    <div class="container narrow">
-      <div class="section-head center">
-        <p class="eyebrow">Good to know</p>
-        <h2>Questions before you book</h2>
-      </div>
-      <details open>
-        <summary>Why book here instead of Airbnb or Vrbo?</summary>
-        <p>Same cabins, lower price. Booking sites add a guest service fee on top of the rate. Book here and that fee is gone, and you deal with us directly.</p>
-      </details>
-      <details>
-        <summary>When are you open?</summary>
-        <p>We're open April 1 through November 30. Summer and fall weekends near Warren Dunes book quickly, so reserve early.</p>
-      </details>
-      <details>
-        <summary>What are check-in and checkout times?</summary>
-        <p>Check-in is after 4:00 PM and checkout is 11:00 AM. Early check-in may be possible if your cabin is ready.</p>
-      </details>
-      <details>
-        <summary>What is the cancellation policy?</summary>
-        <!-- Matches the Rental Info page. Confirm wording with the owner before launch. -->
-        <p>Cancellations or changes need at least 1 week's notice, or 30 days for multi-cabin reservations. Cancel at least 15 days before arrival for a 50% refund. There are no refunds within 15 days of arrival.</p>
-      </details>
-      <details>
-        <summary>Are dogs allowed?</summary>
-        <p>Yes, well-behaved dogs are welcome. Add them in the guest picker when you book.</p>
-      </details>
-      <details>
-        <summary>Is there a security deposit?</summary>
-        <p>Yes, a $150 refundable security deposit per cabin. A signed rental agreement is also required.</p>
-      </details>
-      <details>
-        <summary>Any other house rules?</summary>
-        <p>The primary renter must be 25 or older. No parties or events. All cabins are non-smoking, with a $150 fee for smoking inside.</p>
-      </details>
-      <details>
-        <summary>Do the cabins have TVs and Wi&#8209;Fi?</summary>
-        <p>Yes. Every cabin has a TV and free high-speed internet, fast enough for streaming and video calls.</p>
-      </details>
-      <details>
-        <summary>Do the lofts have doors?</summary>
-        <p>The Acorn's two lofts and the twin-bed lofts in the Pine and Firefly are open, with no doors. They're best for families or close groups. The Pine and Firefly each also have a private queen bedroom, and the Driftwood and Hideout have a private queen bedroom only.</p>
-      </details>
-      <details>
-        <summary>Anything to know about the outdoors?</summary>
-        <p>The cabins are in the woods. We keep the cabins and grounds well maintained, but you may come across bugs, ticks, bees or poison ivy, so pack accordingly.</p>
-      </details>
-    </div>
-  </section>
-
-  <!-- FINAL CTA -->
-  <section class="cta">
-    <img class="cta-bg" src="assets/img/yard-fall.webp" alt="" loading="lazy">
-    <div class="container cta-inner">
-      <h2>Summer and fall weekends go first.</h2>
-      <p>Check your dates in 30 seconds. You won't be charged until you confirm.</p>
-      <a class="btn btn-lg btn-red" href="#book" data-book>See prices &amp; availability</a>
-    </div>
-  </section>
-
+    </aside>
+  </div>
 </main>
 
-<footer class="footer">
-  <div class="container footer-grid">
-    <div>
-      <a class="logo light" href="#top"><img src="assets/img/logo.webp" alt="" width="40" height="40"><span>Red Arrow <em>Cabins</em></span></a>
-      <p>A boutique five-cabin retreat in Harbor Country, Michigan.<br>Open April 1 &ndash; November 30.</p>
-    </div>
-    <div>
-      <h4>Contact</h4>
-      <p><a href="tel:2692188914">269-218-8914</a></p>
-    </div>
-    <div>
-      <h4>Stay</h4>
-      <p><a href="#book" data-book>Check availability</a><br><a href="#groups">Book all 5 cabins</a><br><a href="#faq">Policies &amp; FAQ</a></p>
-    </div>
+<!-- Final CTA -->
+<section class="cta">
+  <img src="assets/img/cabins-clearing-2.webp" alt="" loading="lazy">
+  <div class="wrap cta-in">
+    <h2>Summer and fall weekends book first</h2>
+    <p>See live prices for your dates. It takes 30 seconds.</p>
+    <a class="btn btn-red btn-lg" href="#book" data-book>Check availability</a>
   </div>
-  <p class="container fine">&copy; <span data-year></span> Red Arrow Cabins. All rights reserved.</p>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="logo light"><img src="assets/img/logo.webp" alt="" width="44" height="44"><span>Red Arrow Cabins</span></div>
+    <p>Harbor Country, Michigan &middot; Open April 1 &ndash; November 30 &middot; <a href="tel:2692188914">269-218-8914</a></p>
+    <p class="copy">&copy; <span data-year></span> Red Arrow Cabins</p>
+  </div>
 </footer>
 
-<!-- Mobile sticky booking bar -->
-<div class="mbar" aria-hidden="true">
-  <div><b>Book direct</b><span>No booking-site fees</span></div>
-  <a class="btn btn-red" href="#book" data-book tabindex="-1">Check dates</a>
+<!-- Mobile sticky bar -->
+<div class="mbar" id="mbar">
+  <div><b id="mbar-name">Choose a cabin</b><span>No booking-site fees</span></div>
+  <a class="btn btn-red" href="#book" data-book>Check dates</a>
 </div>
+
+<!-- Photo viewer -->
+<dialog class="viewer" id="viewer" aria-label="Photos">
+  <div class="viewer-top">
+    <span id="viewer-count"></span>
+    <button class="viewer-x" id="viewer-close" aria-label="Close photos"><svg class="i"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="track" id="track"><!-- filled by main.js --></div>
+  <button class="nav-btn prev" id="prev" aria-label="Previous photo">&#8249;</button>
+  <button class="nav-btn next" id="next" aria-label="Next photo">&#8250;</button>
+</dialog>
 
 <!-- LIVE: replace with https://<your-worker>.workers.dev/widget.js -->
 <script src="assets/bng-widget.js" defer></script>

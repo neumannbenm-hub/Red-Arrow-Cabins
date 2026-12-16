@@ -8,7 +8,7 @@ A one-page, conversion-focused site for Red Arrow Cabins (five cabins in Harbor 
 | --- | --- |
 | `index.html` | The page: hero with live search, cabins, hot tub/sauna, groups, dogs, area, FAQ |
 | `styles.css` | All styling |
-| `main.js` | Scroll-to-booking buttons, mobile sticky "Check dates" bar, results panel |
+| `main.js` | Cabin data (`CABINS`), cabin picker that mounts the booking widget, photo viewer, mobile sticky bar |
 | `assets/img/` | Photos from redarrowcabins.com, resized to WebP |
 | `assets/bng-widget.js` | Local copy of the booking widget, **for preview only** (sample prices for the 5 cabins) |
 
@@ -22,15 +22,15 @@ Then open http://localhost:8000. With no `data-api` set, the widget shows a "Pre
 
 ## Go live with real OwnerRez availability
 
-1. **Find the five OwnerRez property IDs** (numeric, from the OwnerRez URL for each property, or from the worker's `/api/properties`).
-2. **Add a collection to the worker.** In Cloudflare, set the `COLLECTIONS` variable to include:
-   `{"red-arrow": [ID_ACORN, ID_PINE, ID_FIREFLY, ID_DRIFTWOOD, ID_HIDEOUT]}`
-3. **Allow the domain.** Add `https://redarrowcabins.com` (and `https://www.redarrowcabins.com`) to the worker's `ALLOWED_ORIGINS`.
-4. **Point the page at the worker** in `index.html`:
-   - add `data-api="https://<your-worker>.workers.dev"` to the `<div data-bng-booking …>`
+The booking card has a cabin picker. Choosing a cabin mounts the widget for that cabin (`property:<id>`), keeping the dates the guest already picked. "All 5 cabins" shows the whole-property request form instead.
+
+1. **Put the real OwnerRez property IDs in `main.js`**: the `id` field of each entry in `CABINS` (they're `1000`–`1004` placeholders now). These are the numeric IDs, not the hashed widget IDs in the old site's embed code.
+2. **Allow the domain** in the worker: add `https://redarrowcabins.com` and `https://www.redarrowcabins.com` to `ALLOWED_ORIGINS`.
+3. **Point the page at the worker** in `index.html`:
+   - set `data-api="https://<your-worker>.workers.dev"` on `#widget-slot`
    - change `<script src="assets/bng-widget.js">` to `<script src="https://<your-worker>.workers.dev/widget.js">`
    - delete `assets/bng-widget.js`
-5. Optional: set `THANK_YOU_URL` in the worker so guests land back on the site after checkout.
+4. Optional: set `THANK_YOU_URL` in the worker so guests land back on the site after checkout.
 
 ## Before launch
 
