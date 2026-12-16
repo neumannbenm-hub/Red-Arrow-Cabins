@@ -6,7 +6,7 @@ A one-page, conversion-focused site for Red Arrow Cabins (five cabins in Harbor 
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The page: hero with live search, cabins, hot tub/sauna, groups, dogs, area, FAQ |
+| `index.html` | The page: photo mosaic, sticky booking card with cabin picker, highlights, book-direct comparison, cabins, amenities, location, policies |
 | `styles.css` | All styling |
 | `main.js` | Cabin data (`CABINS`), cabin picker that mounts the booking widget, photo viewer, mobile sticky bar |
 | `assets/img/` | Photos from redarrowcabins.com, resized to WebP |
