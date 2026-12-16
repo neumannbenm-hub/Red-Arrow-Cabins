@@ -12,6 +12,7 @@ A conversion-focused site, built to be found and used by AI assistants and agent
 | `llms.txt`, `openapi.json`, `sitemap.xml`, `robots.txt` | **Generated.** Markdown summary for LLMs, OpenAPI spec of the booking API, sitemap, and robots rules that allow all AI crawlers |
 | `tools/site_data.py` | Single source of truth for property facts, cabins and FAQ |
 | `tools/build_seo.py` | Regenerates everything marked *Generated* plus the JSON-LD in each page's `<head>` |
+| `worker/worker.js` | The Book N' Gather booking service (Cloudflare Worker) that connects the widget to OwnerRez. See SETUP.md |
 | `styles.css` | All styling |
 | `main.js` | Cabin data (`CABINS`), cabin picker that mounts the booking widget, photo viewer, mobile sticky bar |
 | `assets/img/` | Photos from redarrowcabins.com, resized to WebP |
@@ -26,6 +27,8 @@ python3 -m http.server 8000
 Then open http://localhost:8000. With no `data-api` set, the widget shows a "Preview" or "Sample prices" badge.
 
 ## Go live with real OwnerRez availability
+
+**Start with [SETUP.md](SETUP.md)**: step-by-step setup of the booking service (`worker/worker.js`) on Cloudflare with your OwnerRez token. The steps below are the website side.
 
 The booking card has a cabin picker. Choosing a cabin mounts the widget for that cabin (`property:<id>`), keeping the dates the guest already picked. "All 5 cabins" works the same way, with one price and one checkout, because it books a whole-property listing.
 
