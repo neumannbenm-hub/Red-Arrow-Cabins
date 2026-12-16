@@ -65,9 +65,10 @@ FAQ = [
     ("Is there a security deposit?", PROPERTY["deposit"]),
     ("What are the house rules?", PROPERTY["rules"]),
     ("Do the cabins have TVs and Wi-Fi?", "Yes. Every cabin has a TV and free high-speed Wi-Fi."),
-    ("Can a group book all five cabins?", "Yes. All five cabins together sleep up to 19 guests around a shared clearing with the hot tub and sauna. Request the whole property on the booking page or call " + PHONE_DISPLAY + "."),
+    ("Can a group book all five cabins?", "Yes. All five cabins together sleep up to 19 guests around a shared clearing with the hot tub and sauna. Request the whole property on the booking page or call or text " + PHONE_DISPLAY + "."),
     ("Do the lofts have doors?", "No. The Acorn's two lofts and the twin-bed lofts in the Pine and Firefly are open. The Pine and Firefly also have a private queen bedroom; the Driftwood and Hideout have a private queen bedroom only."),
     ("Are there a lot of mosquitoes or bugs?", "The property has professional pest and mosquito control, so evenings outside by the fire are comfortable. The cabins are in the woods, so guests may still see the odd bug, tick or bee."),
+    ("How do I contact Red Arrow Cabins?", "Call or text " + PHONE_DISPLAY + ". Texting is the quickest way to ask a question before or during your stay."),
     ("Who manages Red Arrow Cabins?", "Red Arrow Cabins is professionally managed by Book N' Gather, a vacation rental management company in Southwest Michigan."),
 ]
 

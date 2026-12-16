@@ -416,3 +416,7 @@ details p { color: var(--muted); }
 .revs-more { margin-top: 24px; font-weight: 600; }
 .rev-sum { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--pine); }
 @media (max-width: 900px) { .reviews.three { grid-template-columns: minmax(0, 1fr); } }
+.nav-phone-l { font-weight: 500; color: var(--muted); margin-right: 4px; }
+@media (max-width: 1100px) { .nav-phone-l { display: none; } }
+.ct-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.topbar .nav-phone-l { color: inherit; opacity: .85; }

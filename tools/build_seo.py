@@ -61,6 +61,7 @@ def graph(extra=()):
          "description": P["summary"] + " Professionally managed by Book N' Gather.",
          "image": [f"{SITE}/assets/img/og-image.jpg", f"{SITE}/assets/img/hot-tub-sauna.webp"],
          "logo": f"{SITE}/assets/img/logo.webp", "telephone": PHONE, "address": address(),
+         "contactPoint": {"@type": "ContactPoint", "telephone": PHONE, "contactType": "reservations", "description": "Call or text", "areaServed": "US", "availableLanguage": "English"},
          **({"hasMap": "https://www.google.com/maps/search/?api=1&query=" + "+".join(f"{P['street']} {P['locality']} MI {P['postal']}".split())} if P["street"] else {}),
          "areaServed": P["region"], "checkinTime": P["checkin"], "checkoutTime": P["checkout"],
          "petsAllowed": True, "smokingAllowed": False, "numberOfRooms": len(CABINS),
@@ -140,7 +141,7 @@ def llms():
     L += ["## Cabins", ""]
     for c in CABINS:
         L.append(f"- {c['name']}: sleeps {c['sleeps']}; beds: {c['beds']}. {c['layout']} Best for: {c['best_for']}. Book: {SITE}/book.html#{c['key']}")
-    L.append(f"- All 5 cabins together: sleeps up to 19, the whole property for one group. Request: {SITE}/book.html#all or call {PHONE_DISPLAY}")
+    L.append(f"- All 5 cabins together: sleeps up to 19, the whole property for one group. Request: {SITE}/book.html#all or call or text {PHONE_DISPLAY}")
     L += ["", "## Every cabin has", ""] + [f"- {a}" for a in P["every_cabin"]]
     L += ["", "## Shared on the property", ""] + [f"- {a}" for a in P["shared"]]
     L += ["", "## Location", "", f"{P['region']}." + (f" Address: {P['street']}, {P['locality']}, MI {P['postal'] or ''}." if P["street"] else ""), ""]
@@ -152,7 +153,7 @@ def llms():
     L += ["## Good for", "", ", ".join(P["good_for"]) + ".", ""]
     L += ["## What guests say (Google reviews, all 5/5)", ""] + [f"- \"{r['text']}\" ({r['name']}, {r['trip'].lower()})" for r in REVIEWS] + [""]
     L += ["## FAQ", ""] + [f"**{q}** {a}\n" for q, a in FAQ]
-    L += ["## Contact", "", f"- Phone: {PHONE_DISPLAY}", f"- Managed by: Book N' Gather ({P['manager_url']})", f"- Last updated: {UPDATED}", ""]
+    L += ["## Contact", "", f"- Phone: {PHONE_DISPLAY} (call or text)", f"- Managed by: Book N' Gather ({P['manager_url']})", f"- Last updated: {UPDATED}", ""]
     return "\n".join(L)
 
 
