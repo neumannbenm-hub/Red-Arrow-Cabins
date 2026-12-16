@@ -64,8 +64,8 @@ After launch, submit `https://redarrowcabins.com/sitemap.xml` in Google Search C
 - [ ] **Cancellation wording:** the current Rental Info page mixes "1 week notice / one night charged" with "50% refund 15+ days out". The FAQ follows the 15-day version; confirm it matches OwnerRez.
 - [ ] **Pet fee and max dogs:** the widget allows up to 2 pets (`data-max-pets`). Change that if needed.
 - [ ] **Minimum stay:** set to 2 nights (`data-min-nights`). OwnerRez rules still apply.
-- [ ] **Address:** set `street`, `locality` and `postal` in `tools/site_data.py` and rebuild. Google and AI assistants rely on it for "cabins near Warren Dunes" questions.
-- [ ] **"Highest rated" claim:** add it to `tools/site_data.py` only with a checkable source, such as a Google rating and review count.
+- [x] **Address:** 6264 Elm Dr, Sawyer, MI 49125 (matches Google, Yelp and Facebook listings). Edit in `tools/site_data.py`.
+- [ ] **"Highest rated" claim:** add it to `tools/site_data.py` only with a checkable source, such as Book N' Gather's Google rating and review count. Set it in `tools/site_data.py` and rebuild.
 - [ ] Turn on Google Analytics / Site Kit (the current WordPress site uses it) and track clicks on **Search**, **Reserve** and **Request all 5 cabins** as conversions.
 
 ## Hosting

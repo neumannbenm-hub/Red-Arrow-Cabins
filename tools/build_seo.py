@@ -61,6 +61,7 @@ def graph(extra=()):
          "description": P["summary"] + " Professionally managed by Book N' Gather.",
          "image": [f"{SITE}/assets/img/og-image.jpg", f"{SITE}/assets/img/hot-tub-sauna.webp"],
          "logo": f"{SITE}/assets/img/logo.webp", "telephone": PHONE, "address": address(),
+         **({"hasMap": "https://www.google.com/maps/search/?api=1&query=" + "+".join(f"{P['street']} {P['locality']} MI {P['postal']}".split())} if P["street"] else {}),
          "areaServed": P["region"], "checkinTime": P["checkin"], "checkoutTime": P["checkout"],
          "petsAllowed": True, "smokingAllowed": False, "numberOfRooms": len(CABINS),
          "amenityFeature": [amenity(a) for a in P["shared"] + P["every_cabin"]],
@@ -170,7 +171,7 @@ def agents_page():
         for c in CABINS)
     dist = "\n".join(f"          <tr><th scope=\"row\">{e(a)}</th><td>{e(b)}</td></tr>" for a, b in P["distances"])
     faq = "\n".join(f"        <dt>{e(q)}</dt><dd>{e(a)}</dd>" for q, a in FAQ)
-    addr = f"{P['street']}, {P['locality']}, MI {P['postal'] or ''}" if P["street"] else "Harbor Country, Michigan (street address provided at booking)"
+    addr = f"{P['street']}, {P['locality']}, MI {P['postal'] or ''} (Harbor Country)" if P["street"] else "Harbor Country, Michigan (street address provided at booking)"
     T = open(os.path.join(ROOT, "tools", "agents.template.html"), encoding="utf-8").read()
     for k, v in {
         "{{SUMMARY}}": e(P["summary"]), "{{SEASON}}": e(P["season"]), "{{ADDRESS}}": e(addr), "{{PHONE}}": PHONE_DISPLAY, "{{PHONE_RAW}}": PHONE,

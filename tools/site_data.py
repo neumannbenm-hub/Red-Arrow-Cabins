@@ -13,9 +13,9 @@ PROPERTY = {
     "manager": "Book N' Gather",
     "manager_url": "https://bookngather.com/",
     "region": "Harbor Country, Southwest Michigan, USA",
-    "street": None,  # TODO: street address
-    "locality": None,  # TODO: town
-    "postal": None,
+    "street": "6264 Elm Dr",
+    "locality": "Sawyer",
+    "postal": "49125",
     "season": "Open April 1 through November 30. Closed in winter.",
     "checkin": "16:00", "checkout": "11:00",
     "deposit": "$150 refundable security deposit per cabin; signed rental agreement required.",
@@ -56,6 +56,7 @@ CABINS = [
 ]
 
 FAQ = [
+    ("Where is Red Arrow Cabins?", "6264 Elm Dr, Sawyer, MI 49125, in Harbor Country, Southwest Michigan: about 5 minutes from Warren Dunes State Park and 90 minutes from Chicago."),
     ("Why book directly instead of on Airbnb or Vrbo?", "It's the same cabins and hosts, without the guest service fee that booking sites add at checkout. You also deal directly with the management team, and you can request all five cabins in one booking."),
     ("When is Red Arrow Cabins open?", PROPERTY["season"]),
     ("What are check-in and checkout times?", "Check-in is after 4:00 PM and checkout is by 11:00 AM. Early check-in may be possible if the cabin is ready."),
