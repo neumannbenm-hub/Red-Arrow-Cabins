@@ -23,7 +23,7 @@ PROPERTY = {
     "rules": "Primary renter must be 25 or older. No parties or events. All cabins are non-smoking ($150 fee for smoking inside).",
     "pets": "Well-behaved dogs are welcome in every cabin (up to 2 per booking). Pet fees, if any, are shown in the price quote.",
     "min_nights": 2,
-    "shared": ["Hot tub", "Cedar barrel sauna", "Shared grassy clearing with lawn games"],
+    "shared": ["Hot tub", "Cedar barrel sauna", "Shared grassy clearing with lawn games", "Professional pest and mosquito control"],
     "every_cabin": ["Covered porch", "Private fire pit", "Picnic table", "Charcoal grill", "Air conditioning", "Heat", "TV", "Free high-speed Wi-Fi", "Kitchenette with microwave, mini or full-size fridge, coffee maker and toaster", "Bathroom with shower", "Linens and towels", "Ceiling fans", "Dogs allowed"],
     "distances": [
         ("Warren Dunes State Park (Lake Michigan beach and dunes)", "5 minute drive (about 2 miles)"),
@@ -67,6 +67,7 @@ FAQ = [
     ("Do the cabins have TVs and Wi-Fi?", "Yes. Every cabin has a TV and free high-speed Wi-Fi."),
     ("Can a group book all five cabins?", "Yes. All five cabins together sleep up to 19 guests around a shared clearing with the hot tub and sauna. Request the whole property on the booking page or call " + PHONE_DISPLAY + "."),
     ("Do the lofts have doors?", "No. The Acorn's two lofts and the twin-bed lofts in the Pine and Firefly are open. The Pine and Firefly also have a private queen bedroom; the Driftwood and Hideout have a private queen bedroom only."),
+    ("Are there a lot of mosquitoes or bugs?", "The property has professional pest and mosquito control, so evenings outside by the fire are comfortable. The cabins are in the woods, so guests may still see the odd bug, tick or bee."),
     ("Who manages Red Arrow Cabins?", "Red Arrow Cabins is professionally managed by Book N' Gather, a vacation rental management company in Southwest Michigan."),
 ]
 
