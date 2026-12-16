@@ -69,3 +69,21 @@ FAQ = [
     ("Do the lofts have doors?", "No. The Acorn's two lofts and the twin-bed lofts in the Pine and Firefly are open. The Pine and Firefly also have a private queen bedroom; the Driftwood and Hideout have a private queen bedroom only."),
     ("Who manages Red Arrow Cabins?", "Red Arrow Cabins is professionally managed by Book N' Gather, a vacation rental management company in Southwest Michigan."),
 ]
+
+# Real Google reviews, as supplied by the owner (Dec 2026). Shown as first name + last initial.
+# "pull" is a short phrase taken from the review itself, for headline use. Text is verbatim except: review 2 is
+# trimmed (… marks cuts, emoji dropped); review 4 "if the area" typo fixed to "of the area".
+REVIEWS = [
+    dict(name="Thomas M.", trip="Family vacation", source="Google", rating=5,
+         pull="We've been coming for 7 years",
+         text="We've been coming to the Red Arrow cabins off and on for 7 years. Our family has grown, so we need the Acorn cabin with the loft. The smell alone on entering the Amish-made cabin is enough to make you feel amazing. The decor is fantastic, the feel is cozy, you just love to be there! The location is ridiculously close to the Warren Dunes which is our main destination, but there are many great places nearby to explore and places to eat. … Our kids are always excited about going to the cabin, and it's dog friendly. This place books up FAST, so call early if you're planning a trip in the summer. The owners are some of the nicest people you'll ever meet; they'll take care of you…"),
+    dict(name="Madelaine M.", trip="Couple's getaway", source="Google", rating=5,
+         pull="We got engaged at the local beach",
+         text="We spent Labor Day weekend here and got engaged at the local beach during the weekend! It was a beautiful cabin, cozy for just the 2 of us, with super cute details, a comfortable bed, and we had a great time! Not far off the busy road but you cannot tell when you step out your door. We will definitely be back!"),
+    dict(name="Candice J.", trip="Couple's getaway", source="Google", rating=5,
+         pull="Quiet, beautiful, clean and comfortable",
+         text="These were the best! The location was quiet and beautiful, cabins were darling, clean, and comfortable. The owners were great and easy to reach with questions. We will definitely keep this on our list of best getaways and are grateful for the memories of campfires and beautiful Michigan."),
+    dict(name="Melanie T.", trip="Couple's getaway", source="Google", rating=5,
+         pull="We asked to stay a second night",
+         text="What a gem of a find! Traveling thru and needed a place to stay for the night. We fell in love with these cute, cozy cabins and asked to stay a second night. Can't wait to do more exploring of the area. Hosts provided wonderful communication with us."),
+]

@@ -6,7 +6,7 @@ openapi.json, sitemap.xml and robots.txt.  Run from the repo root:  python3 tool
 import html, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from site_data import SITE, API, PHONE, PHONE_DISPLAY, UPDATED, PROPERTY as P, CABINS, FAQ  # noqa: E402
+from site_data import SITE, API, PHONE, PHONE_DISPLAY, UPDATED, PROPERTY as P, CABINS, FAQ, REVIEWS  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 e = html.escape
@@ -69,7 +69,10 @@ def graph(extra=()):
          "potentialAction": {"@type": "ReserveAction", "target": {"@type": "EntryPoint", "urlTemplate": SITE + "/book.html", "actionPlatform": ["https://schema.org/DesktopWebPlatform", "https://schema.org/MobileWebPlatform"]}},
          "subjectOf": {"@type": "WebPage", "url": SITE + "/agents.html", "name": "Information for AI agents"},
          "brand": {"@type": "Brand", "name": P["name"]},
-         "parentOrganization": {"@id": ORG_ID}},
+         "parentOrganization": {"@id": ORG_ID},
+         "review": [{"@type": "Review", "author": {"@type": "Person", "name": r["name"]}, "reviewBody": r["text"],
+                     "reviewRating": {"@type": "Rating", "ratingValue": r["rating"], "bestRating": 5},
+                     "publisher": {"@type": "Organization", "name": r["source"]}} for r in REVIEWS]},
     ]
     nodes += [cabin_node(c) for c in CABINS]
     nodes += list(extra)
@@ -97,6 +100,34 @@ def inject(page, data):
     open(path, "w", encoding="utf-8").write(s)
 
 
+# ---------------- review HTML ----------------
+STARS = '<span class="stars" role="img" aria-label="{n} out of 5 stars">' + "★" * 5 + "</span>"
+
+
+def review_card(r, full=True):
+    if full:
+        body = e(r["text"])
+    else:  # cut at the last sentence end that fits, so short cards read cleanly
+        cut = max(r["text"].rfind(p, 0, 260) for p in (". ", "! ", "? "))
+        body = e(r["text"][:cut + 1] if cut > 80 else r["text"][:240].rsplit(" ", 1)[0] + "…")
+    return (f'<figure class="rev"><div class="rev-top">{STARS.format(n=r["rating"])}<span class="rev-src">{e(r["source"])} review</span></div>'
+            f'<blockquote><p class="rev-pull">&ldquo;{e(r["pull"])}&rdquo;</p><p>{body}</p></blockquote>'
+            f'<figcaption><b>{e(r["name"])}</b> &middot; {e(r["trip"])}</figcaption></figure>')
+
+
+def put(page, marker, html_):
+    path = os.path.join(ROOT, page)
+    s = open(path, encoding="utf-8").read()
+    pat = rf"(<!-- {marker}:START[^>]*-->).*?(\s*<!-- {marker}:END -->)"
+    s, n = re.subn(pat, lambda m: m.group(1) + "\n" + html_ + m.group(2), s, flags=re.S)
+    assert n == 1, (page, marker)
+    open(path, "w", encoding="utf-8").write(s)
+
+
+def reviews_html(rs, full, indent):
+    return "\n".join(indent + review_card(r, full) for r in rs)
+
+
 # ---------------- llms.txt ----------------
 def llms():
     L = [f"# {P['name']}", "", f"> {P['summary']} Five private log cabins (sleeping 2 to 5 each, 19 total) with a shared hot tub and cedar sauna. Dogs welcome. {P['season']} Professionally managed by Book N' Gather.", ""]
@@ -119,6 +150,7 @@ def llms():
           f"- Season: {P['season']}", f"- Check-in after 4:00 PM, checkout by 11:00 AM.", f"- Minimum stay: usually {P['min_nights']} nights (the calendar shows each date's minimum).",
           f"- Cancellation: {P['cancellation']}", f"- Deposit: {P['deposit']}", f"- Pets: {P['pets']}", f"- Rules: {P['rules']}", ""]
     L += ["## Good for", "", ", ".join(P["good_for"]) + ".", ""]
+    L += ["## What guests say (Google reviews, all 5/5)", ""] + [f"- \"{r['text']}\" ({r['name']}, {r['trip'].lower()})" for r in REVIEWS] + [""]
     L += ["## FAQ", ""] + [f"**{q}** {a}\n" for q, a in FAQ]
     L += ["## Contact", "", f"- Phone: {PHONE_DISPLAY}", f"- Managed by: Book N' Gather ({P['manager_url']})", f"- Last updated: {UPDATED}", ""]
     return "\n".join(L)
@@ -179,6 +211,7 @@ def agents_page():
         "{{EVERY_CABIN}}": e(", ".join(P["every_cabin"])), "{{SHARED}}": e(", ".join(P["shared"])),
         "{{CANCELLATION}}": e(P["cancellation"]), "{{DEPOSIT}}": e(P["deposit"]), "{{PETS}}": e(P["pets"]), "{{RULES}}": e(P["rules"]),
         "{{MIN_NIGHTS}}": str(P["min_nights"]),
+        "{{REVIEWS}}": "\n".join(f"        <li><b>{e(r['name'])}</b>, {e(r['trip'].lower())}, {r['rating']}/5 on {e(r['source'])}: &ldquo;{e(r['text'])}&rdquo;</li>" for r in REVIEWS),
     }.items():
         T = T.replace(k, v)
     assert "{{" not in T, re.findall(r"\{\{\w+\}\}", T)
@@ -221,6 +254,8 @@ Sitemap: {SITE}/sitemap.xml
 
 if __name__ == "__main__":
     agents_page()
+    put("index.html", "REVIEWS", reviews_html(REVIEWS[:3], False, "        "))
+    put("book.html", "REVIEWS", reviews_html(REVIEWS, True, "          "))
     inject("index.html", graph())
     inject("book.html", graph())  # FAQPage only where every answer is visible (agents.html)
     inject("agents.html", graph([faq_node()]))

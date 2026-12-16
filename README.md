@@ -60,7 +60,7 @@ After launch, submit `https://redarrowcabins.com/sitemap.xml` in Google Search C
 
 ## Before launch
 
-- [ ] **Reviews:** paste 3 real guest reviews into the `#reviews` section and remove its `hidden` attribute. Once you have a rating, add `data-rating` and `data-reviews` to the widget.
+- [x] **Reviews:** 4 Google reviews live in `REVIEWS` in `tools/site_data.py` (landing page shows the first 3, booking page all). Add more there and rebuild. Once you know the overall Google rating and count, add `data-rating` and `data-reviews` to the widget.
 - [ ] **Cancellation wording:** the current Rental Info page mixes "1 week notice / one night charged" with "50% refund 15+ days out". The FAQ follows the 15-day version; confirm it matches OwnerRez.
 - [ ] **Pet fee and max dogs:** the widget allows up to 2 pets (`data-max-pets`). Change that if needed.
 - [ ] **Minimum stay:** set to 2 nights (`data-min-nights`). OwnerRez rules still apply.
