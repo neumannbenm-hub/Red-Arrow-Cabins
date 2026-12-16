@@ -3,11 +3,13 @@
   const CABINS = [
     { id: 1000, key: "acorn", name: "The Acorn", sleeps: 5, beds: "1 king, 1 full, 1 twin", img: "acorn-living", note: "Biggest living room, wood-burning stove, two open lofts joined by a catwalk.", tags: ["Wood stove", "Full-size fridge"] },
     { id: 1001, key: "pine", name: "The Pine", sleeps: 5, beds: "Private queen room + 3 twins in loft", img: "pine-exterior", note: "Wheelchair accessible, with a private bedroom downstairs and an open loft.", tags: ["Accessible", "Private bedroom"] },
-    { id: 1002, key: "firefly", name: "The Firefly", sleeps: 5, beds: "Private queen room + 3 twins in loft", img: "firefly-exterior", note: "Our newest cabin, with a private queen bedroom and a bright loft.", tags: ["Brand new", "Private bedroom"] },
+    { id: 1002, key: "firefly", name: "The Firefly", sleeps: 5, beds: "Private queen room + 3 twins in loft", img: "firefly-exterior", note: "A private queen bedroom plus a bright loft with three twins.", tags: ["Private bedroom", "Bright loft"] },
     { id: 1003, key: "driftwood", name: "The Driftwood", sleeps: 2, beds: "Queen in a private bedroom", img: "driftwood-exterior", note: "A couples' hideaway with a cozy living area and kitchenette.", tags: ["Couples"] },
     { id: 1004, key: "hideout", name: "The Hideout", sleeps: 2, beds: "Queen in a private bedroom", img: "hideout-exterior", note: "A romantic retreat with a table for four and a wraparound porch.", tags: ["Couples"] },
   ];
-  const ALL = { key: "all", name: "All 5 cabins", sleeps: 19 };
+  // The whole property is its own OwnerRez listing, linked to the five cabins so a booking on either blocks the other.
+  // LIVE: replace with that listing's numeric OwnerRez property id.
+  const ALL = { id: 1005, key: "all", name: "All 5 cabins", sleeps: 19 };
 
   const PHOTOS = [
     ["hero-aerial", "The cabins from above"],
@@ -96,12 +98,10 @@
       else b.textContent = on ? "Selected" : "Select";
     });
     document.querySelectorAll(".cabin").forEach((c) => c.classList.toggle("on", c.dataset.key === key));
-    $("#mbar-name").textContent = key === "all" ? "All 5 cabins" : CABINS.find((c) => c.key === key).name;
-
-    const isAll = key === "all";
-    $("#group-panel").hidden = !isAll;
-    slot.hidden = isAll;
-    if (!isAll) mount(CABINS.find((c) => c.key === key));
+    const cabin = key === "all" ? ALL : CABINS.find((c) => c.key === key);
+    $("#mbar-name").textContent = cabin.name;
+    $("#all-note").hidden = key !== "all";
+    mount(cabin);
     if (scroll) toBook();
   }
 

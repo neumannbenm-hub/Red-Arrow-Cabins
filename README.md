@@ -27,13 +27,19 @@ Then open http://localhost:8000. With no `data-api` set, the widget shows a "Pre
 
 ## Go live with real OwnerRez availability
 
-The booking card has a cabin picker. Choosing a cabin mounts the widget for that cabin (`property:<id>`), keeping the dates the guest already picked. "All 5 cabins" shows the whole-property request form instead.
+The booking card has a cabin picker. Choosing a cabin mounts the widget for that cabin (`property:<id>`), keeping the dates the guest already picked. "All 5 cabins" works the same way, with one price and one checkout, because it books a whole-property listing.
 
-1. **Put the real OwnerRez property IDs in `main.js`**: the `id` field of each entry in `CABINS` (they're `1000`–`1004` placeholders now). These are the numeric IDs, not the hashed widget IDs in the old site's embed code.
+**Set up the whole-property listing in OwnerRez first.** An OwnerRez booking holds one property, so the whole property needs its own listing:
+- Create a property such as "Red Arrow Cabins: All 5 Cabins" (sleeps 19) with its own rates, fees and minimum stay. The cabins' rates added together is a simple starting point, or offer a group discount.
+- Link it to the five cabins with OwnerRez linked properties, so a booking on the whole property blocks every cabin and a booking on any cabin blocks the whole property.
+- Use the 30-day multi-cabin cancellation terms on its rental agreement.
+- Put its numeric id in `ALL.id` in `main.js` (now `1005`) and add it to the `red-arrow` collection, so the landing page search offers it to large groups.
+
+1. **Put the real OwnerRez property IDs in `main.js`**: the `id` field of each entry in `CABINS` (they're `1000`–`1004` placeholders now) and `ALL.id` for the whole-property listing (`1005`). These are the numeric IDs, not the hashed widget IDs in the old site's embed code.
 2. **Allow the domain** in the worker: add `https://redarrowcabins.com` and `https://www.redarrowcabins.com` to `ALLOWED_ORIGINS`.
 3. **Point both pages at the worker:**
    - `book.html`: set `data-api="https://<your-worker>.workers.dev"` on `#widget-slot`
-   - `index.html`: add the same `data-api` to the hero search widget, and define `"red-arrow": [the five ids]` in the worker's `COLLECTIONS`
+   - `index.html`: add the same `data-api` to the hero search widget, and define `"red-arrow": [the five cabin ids, plus the whole-property id]` in the worker's `COLLECTIONS`
    - in both pages, change `<script src="assets/bng-widget.js">` to `<script src="https://<your-worker>.workers.dev/widget.js">`
    - delete `assets/bng-widget.js`
 4. Optional: set `THANK_YOU_URL` in the worker so guests land back on the site after checkout.

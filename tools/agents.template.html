@@ -62,7 +62,7 @@
         <thead><tr><th scope="col">Cabin</th><th scope="col">Sleeps</th><th scope="col">Beds</th><th scope="col">Layout</th><th scope="col">Best for</th><th scope="col">Booking link</th></tr></thead>
         <tbody>
 {{CABIN_ROWS}}
-          <tr id="all"><th scope="row">Whole property (all 5)</th><td>19</td><td>All of the above</td><td>Five cabins around a shared clearing with hot tub, sauna and lawn games.</td><td>Reunions, friend groups, retreats</td><td><a href="book.html#all">book.html#all</a></td></tr>
+          <tr id="all"><th scope="row">Whole property (all 5)</th><td>19</td><td>All of the above</td><td>Five cabins around a shared clearing with hot tub, sauna and lawn games. One reservation, one checkout.</td><td>Reunions, friend groups, retreats</td><td><a href="book.html#all">book.html#all</a></td></tr>
         </tbody>
       </table>
     </div>
@@ -104,7 +104,7 @@
     <div class="table-scroll"><table class="data api">
       <thead><tr><th scope="col">Request</th><th scope="col">Returns</th></tr></thead>
       <tbody>
-        <tr><td><code>GET /api/properties?scope=collection:red-arrow</code></td><td>The five cabins with their <code>id</code>, capacity and photo. Look up a cabin's <code>id</code> by name here.</td></tr>
+        <tr><td><code>GET /api/properties?scope=collection:red-arrow</code></td><td>The five cabins and the whole-property listing ("All 5 Cabins", sleeps 19) with their <code>id</code>, capacity and photo. Look up an <code>id</code> by name here.</td></tr>
         <tr><td><code>GET /api/search?scope=collection:red-arrow&amp;arrival=2027-06-11&amp;departure=2027-06-13&amp;adults=2&amp;children=0&amp;pets=1</code></td><td>Every cabin priced for that stay: <code>available</code>, <code>total</code>, <code>avg_nightly</code>, <code>charges</code>, or a <code>reason</code> it can't be booked.</td></tr>
         <tr><td><code>GET /api/alternatives?…same parameters…</code></td><td>When the dates are full, the nearest open stays of the same length.</td></tr>
         <tr><td><code>GET /api/calendar?scope=collection:red-arrow&amp;property_id=ID</code></td><td>Booked nights (<code>blocked</code>) and per-night rate <code>r</code> and minimum stay <code>m</code>.</td></tr>
@@ -119,7 +119,7 @@
       <li>Call <code>/api/book</code> only after the traveler has explicitly confirmed the cabin, dates, number of guests and pets, and the total you quoted them, and agreed to share their name and email.</li>
       <li>Give the <code>checkout_url</code> to the traveler. <strong>The traveler pays there themselves.</strong> Never enter card details for them.</li>
       <li>Tell the traveler about the season (April 1 to November 30), the open lofts with no doors (Acorn, and the twin lofts in Pine and Firefly), the 25+ primary renter rule and the cancellation policy before they book.</li>
-      <li>For more than one cabin, or the whole property, send the traveler to <a href="book.html#all">book.html#all</a> or the phone number. Multi-cabin stays are confirmed by the team.</li>
+      <li>For a group of more than 5, use the whole-property listing: it books all five cabins as one reservation with one checkout, exactly like a single cabin (or send the traveler to <a href="book.html#all">book.html#all</a>). For two to four cabins, call or text the team.</li>
     </ul>
   </section>
 

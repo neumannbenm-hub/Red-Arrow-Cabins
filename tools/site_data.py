@@ -45,7 +45,7 @@ CABINS = [
          layout="Private queen bedroom on the main floor plus an open loft with three twin beds. Wheelchair accessible.",
          best_for="Families, guests who need accessibility", accessible=True, img="pine-exterior"),
     dict(key="firefly", name="The Firefly", sleeps=5, bedrooms=2, beds="1 queen (private bedroom), 3 twins (open loft)",
-         layout="Newest cabin. Private queen bedroom plus an open loft with three twin beds.",
+         layout="Private queen bedroom plus an open loft with three twin beds.",
          best_for="Families or friends wanting one private bedroom", accessible=False, img="firefly-exterior"),
     dict(key="driftwood", name="The Driftwood", sleeps=2, bedrooms=1, beds="1 queen (private bedroom)",
          layout="Private queen bedroom, living area with couch, kitchenette.",
@@ -57,7 +57,7 @@ CABINS = [
 
 FAQ = [
     ("Where is Red Arrow Cabins?", "6264 Elm Dr, Sawyer, MI 49125, in Harbor Country, Southwest Michigan: about 5 minutes from Warren Dunes State Park and 90 minutes from Chicago."),
-    ("Why book directly instead of on Airbnb or Vrbo?", "It's the same cabins and hosts, without the guest service fee that booking sites add at checkout. You also deal directly with the management team, and you can request all five cabins in one booking."),
+    ("Why book directly instead of on Airbnb or Vrbo?", "It's the same cabins and hosts, without the guest service fee that booking sites add at checkout. You also deal directly with the management team, and you can book all five cabins in one checkout."),
     ("When is Red Arrow Cabins open?", PROPERTY["season"]),
     ("What are check-in and checkout times?", "Check-in is after 4:00 PM and checkout is by 11:00 AM. Early check-in may be possible if the cabin is ready."),
     ("What is the cancellation policy?", PROPERTY["cancellation"]),
@@ -65,7 +65,7 @@ FAQ = [
     ("Is there a security deposit?", PROPERTY["deposit"]),
     ("What are the house rules?", PROPERTY["rules"]),
     ("Do the cabins have TVs and Wi-Fi?", "Yes. Every cabin has a TV and free high-speed Wi-Fi."),
-    ("Can a group book all five cabins?", "Yes. All five cabins together sleep up to 19 guests around a shared clearing with the hot tub and sauna. Request the whole property on the booking page or call or text " + PHONE_DISPLAY + "."),
+    ("Can a group book all five cabins?", "Yes. All five cabins together sleep up to 19 guests around a shared clearing with the hot tub and sauna. Book the whole property online in one booking with one checkout: choose \"All 5 cabins\" on the booking page. Questions? Call or text " + PHONE_DISPLAY + "."),
     ("Do the lofts have doors?", "No. The Acorn's two lofts and the twin-bed lofts in the Pine and Firefly are open. The Pine and Firefly also have a private queen bedroom; the Driftwood and Hideout have a private queen bedroom only."),
     ("Are there a lot of mosquitoes or bugs?", "The property has professional pest and mosquito control, so evenings outside by the fire are comfortable. The cabins are in the woods, so guests may still see the odd bug, tick or bee."),
     ("How do I contact Red Arrow Cabins?", "Call or text " + PHONE_DISPLAY + ". Texting is the quickest way to ask a question before or during your stay."),

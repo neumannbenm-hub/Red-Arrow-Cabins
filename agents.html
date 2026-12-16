@@ -496,7 +496,7 @@
       "@id": "https://redarrowcabins.com/book.html#firefly",
       "name": "The Firefly at Red Arrow Cabins",
       "url": "https://redarrowcabins.com/book.html#firefly",
-      "description": "Newest cabin. Private queen bedroom plus an open loft with three twin beds.",
+      "description": "Private queen bedroom plus an open loft with three twin beds.",
       "image": "https://redarrowcabins.com/assets/img/firefly-exterior.webp",
       "occupancy": {
         "@type": "QuantitativeValue",
@@ -832,7 +832,7 @@
           "name": "Why book directly instead of on Airbnb or Vrbo?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It's the same cabins and hosts, without the guest service fee that booking sites add at checkout. You also deal directly with the management team, and you can request all five cabins in one booking."
+            "text": "It's the same cabins and hosts, without the guest service fee that booking sites add at checkout. You also deal directly with the management team, and you can book all five cabins in one checkout."
           }
         },
         {
@@ -896,7 +896,7 @@
           "name": "Can a group book all five cabins?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. All five cabins together sleep up to 19 guests around a shared clearing with the hot tub and sauna. Request the whole property on the booking page or call or text 269-218-8914."
+            "text": "Yes. All five cabins together sleep up to 19 guests around a shared clearing with the hot tub and sauna. Book the whole property online in one booking with one checkout: choose \"All 5 cabins\" on the booking page. Questions? Call or text 269-218-8914."
           }
         },
         {
@@ -983,10 +983,10 @@
         <tbody>
           <tr id="acorn"><th scope="row">The Acorn</th><td>5</td><td>1 king, 1 full, 1 twin</td><td>Two open loft sleeping areas (no doors) joined by a catwalk. Largest living room on the property, wood-burning stove, dining table, full-size refrigerator.</td><td>Families or a close group of up to 5</td><td><a href="book.html#acorn">book.html#acorn</a></td></tr>
           <tr id="pine"><th scope="row">The Pine</th><td>5</td><td>1 queen (private bedroom), 3 twins (open loft)</td><td>Private queen bedroom on the main floor plus an open loft with three twin beds. Wheelchair accessible.</td><td>Families, guests who need accessibility</td><td><a href="book.html#pine">book.html#pine</a></td></tr>
-          <tr id="firefly"><th scope="row">The Firefly</th><td>5</td><td>1 queen (private bedroom), 3 twins (open loft)</td><td>Newest cabin. Private queen bedroom plus an open loft with three twin beds.</td><td>Families or friends wanting one private bedroom</td><td><a href="book.html#firefly">book.html#firefly</a></td></tr>
+          <tr id="firefly"><th scope="row">The Firefly</th><td>5</td><td>1 queen (private bedroom), 3 twins (open loft)</td><td>Private queen bedroom plus an open loft with three twin beds.</td><td>Families or friends wanting one private bedroom</td><td><a href="book.html#firefly">book.html#firefly</a></td></tr>
           <tr id="driftwood"><th scope="row">The Driftwood</th><td>2</td><td>1 queen (private bedroom)</td><td>Private queen bedroom, living area with couch, kitchenette.</td><td>Couples</td><td><a href="book.html#driftwood">book.html#driftwood</a></td></tr>
           <tr id="hideout"><th scope="row">The Hideout</th><td>2</td><td>1 queen (private bedroom)</td><td>Private queen bedroom, living room, table for four, kitchenette, covered wraparound porch.</td><td>Couples</td><td><a href="book.html#hideout">book.html#hideout</a></td></tr>
-          <tr id="all"><th scope="row">Whole property (all 5)</th><td>19</td><td>All of the above</td><td>Five cabins around a shared clearing with hot tub, sauna and lawn games.</td><td>Reunions, friend groups, retreats</td><td><a href="book.html#all">book.html#all</a></td></tr>
+          <tr id="all"><th scope="row">Whole property (all 5)</th><td>19</td><td>All of the above</td><td>Five cabins around a shared clearing with hot tub, sauna and lawn games. One reservation, one checkout.</td><td>Reunions, friend groups, retreats</td><td><a href="book.html#all">book.html#all</a></td></tr>
         </tbody>
       </table>
     </div>
@@ -1033,7 +1033,7 @@
     <div class="table-scroll"><table class="data api">
       <thead><tr><th scope="col">Request</th><th scope="col">Returns</th></tr></thead>
       <tbody>
-        <tr><td><code>GET /api/properties?scope=collection:red-arrow</code></td><td>The five cabins with their <code>id</code>, capacity and photo. Look up a cabin's <code>id</code> by name here.</td></tr>
+        <tr><td><code>GET /api/properties?scope=collection:red-arrow</code></td><td>The five cabins and the whole-property listing ("All 5 Cabins", sleeps 19) with their <code>id</code>, capacity and photo. Look up an <code>id</code> by name here.</td></tr>
         <tr><td><code>GET /api/search?scope=collection:red-arrow&amp;arrival=2027-06-11&amp;departure=2027-06-13&amp;adults=2&amp;children=0&amp;pets=1</code></td><td>Every cabin priced for that stay: <code>available</code>, <code>total</code>, <code>avg_nightly</code>, <code>charges</code>, or a <code>reason</code> it can't be booked.</td></tr>
         <tr><td><code>GET /api/alternatives?…same parameters…</code></td><td>When the dates are full, the nearest open stays of the same length.</td></tr>
         <tr><td><code>GET /api/calendar?scope=collection:red-arrow&amp;property_id=ID</code></td><td>Booked nights (<code>blocked</code>) and per-night rate <code>r</code> and minimum stay <code>m</code>.</td></tr>
@@ -1048,7 +1048,7 @@
       <li>Call <code>/api/book</code> only after the traveler has explicitly confirmed the cabin, dates, number of guests and pets, and the total you quoted them, and agreed to share their name and email.</li>
       <li>Give the <code>checkout_url</code> to the traveler. <strong>The traveler pays there themselves.</strong> Never enter card details for them.</li>
       <li>Tell the traveler about the season (April 1 to November 30), the open lofts with no doors (Acorn, and the twin lofts in Pine and Firefly), the 25+ primary renter rule and the cancellation policy before they book.</li>
-      <li>For more than one cabin, or the whole property, send the traveler to <a href="book.html#all">book.html#all</a> or the phone number. Multi-cabin stays are confirmed by the team.</li>
+      <li>For a group of more than 5, use the whole-property listing: it books all five cabins as one reservation with one checkout, exactly like a single cabin (or send the traveler to <a href="book.html#all">book.html#all</a>). For two to four cabins, call or text the team.</li>
     </ul>
   </section>
 
@@ -1067,7 +1067,7 @@
     <h2 id="faq">Frequently asked questions</h2>
     <dl class="faq">
         <dt>Where is Red Arrow Cabins?</dt><dd>6264 Elm Dr, Sawyer, MI 49125, in Harbor Country, Southwest Michigan: about 5 minutes from Warren Dunes State Park and 90 minutes from Chicago.</dd>
-        <dt>Why book directly instead of on Airbnb or Vrbo?</dt><dd>It&#x27;s the same cabins and hosts, without the guest service fee that booking sites add at checkout. You also deal directly with the management team, and you can request all five cabins in one booking.</dd>
+        <dt>Why book directly instead of on Airbnb or Vrbo?</dt><dd>It&#x27;s the same cabins and hosts, without the guest service fee that booking sites add at checkout. You also deal directly with the management team, and you can book all five cabins in one checkout.</dd>
         <dt>When is Red Arrow Cabins open?</dt><dd>Open April 1 through November 30. Closed in winter.</dd>
         <dt>What are check-in and checkout times?</dt><dd>Check-in is after 4:00 PM and checkout is by 11:00 AM. Early check-in may be possible if the cabin is ready.</dd>
         <dt>What is the cancellation policy?</dt><dd>50% refund if cancelled at least 15 days before arrival; no refund within 15 days of arrival. Changes need at least 1 week&#x27;s notice; reservations of more than one cabin need 30 days&#x27; notice.</dd>
@@ -1075,7 +1075,7 @@
         <dt>Is there a security deposit?</dt><dd>$150 refundable security deposit per cabin; signed rental agreement required.</dd>
         <dt>What are the house rules?</dt><dd>Primary renter must be 25 or older. No parties or events. All cabins are non-smoking ($150 fee for smoking inside).</dd>
         <dt>Do the cabins have TVs and Wi-Fi?</dt><dd>Yes. Every cabin has a TV and free high-speed Wi-Fi.</dd>
-        <dt>Can a group book all five cabins?</dt><dd>Yes. All five cabins together sleep up to 19 guests around a shared clearing with the hot tub and sauna. Request the whole property on the booking page or call or text 269-218-8914.</dd>
+        <dt>Can a group book all five cabins?</dt><dd>Yes. All five cabins together sleep up to 19 guests around a shared clearing with the hot tub and sauna. Book the whole property online in one booking with one checkout: choose &quot;All 5 cabins&quot; on the booking page. Questions? Call or text 269-218-8914.</dd>
         <dt>Do the lofts have doors?</dt><dd>No. The Acorn&#x27;s two lofts and the twin-bed lofts in the Pine and Firefly are open. The Pine and Firefly also have a private queen bedroom; the Driftwood and Hideout have a private queen bedroom only.</dd>
         <dt>Are there a lot of mosquitoes or bugs?</dt><dd>The property has professional pest and mosquito control, so evenings outside by the fire are comfortable. The cabins are in the woods, so guests may still see the odd bug, tick or bee.</dd>
         <dt>How do I contact Red Arrow Cabins?</dt><dd>Call or text 269-218-8914. Texting is the quickest way to ask a question before or during your stay.</dd>

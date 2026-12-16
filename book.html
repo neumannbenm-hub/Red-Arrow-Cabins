@@ -502,7 +502,7 @@
       "@id": "https://redarrowcabins.com/book.html#firefly",
       "name": "The Firefly at Red Arrow Cabins",
       "url": "https://redarrowcabins.com/book.html#firefly",
-      "description": "Newest cabin. Private queen bedroom plus an open loft with three twin beds.",
+      "description": "Private queen bedroom plus an open loft with three twin beds.",
       "image": "https://redarrowcabins.com/assets/img/firefly-exterior.webp",
       "occupancy": {
         "@type": "QuantitativeValue",
@@ -924,7 +924,7 @@
           <thead><tr><th></th><th class="us">Book direct</th><th>Airbnb / Vrbo</th></tr></thead>
           <tbody>
             <tr><td>Guest service fee</td><td class="us"><b>None</b></td><td>Added at checkout</td></tr>
-            <tr><td>Reserve all 5 cabins in one request</td><td class="us"><svg class="i ok"><use href="#i-check"/></svg></td><td><svg class="i no"><use href="#i-x"/></svg></td></tr>
+            <tr><td>Book all 5 cabins in one checkout</td><td class="us"><svg class="i ok"><use href="#i-check"/></svg></td><td><svg class="i no"><use href="#i-x"/></svg></td></tr>
             <tr><td>Same cabins, same hosts</td><td class="us"><svg class="i ok"><use href="#i-check"/></svg></td><td><svg class="i ok"><use href="#i-check"/></svg></td></tr>
           </tbody>
         </table>
@@ -968,8 +968,8 @@
       <div class="cabin-b">
         <div class="cabin-t"><h3>The Firefly</h3><span class="pill">Sleeps 5</span></div>
         <p class="beds">Private queen room + 3 twins in loft</p>
-        <p>Our newest cabin, with a private queen bedroom and a bright loft.</p>
-        <ul class="tags"><li>Brand new</li><li>Private bedroom</li><li>Dogs OK</li></ul>
+        <p>A private queen bedroom plus a bright loft with three twins.</p>
+        <ul class="tags"><li>Private bedroom</li><li>Bright loft</li><li>Dogs OK</li></ul>
       </div>
       <button class="btn btn-sm sel" data-select="firefly">Select</button>
     </article>
@@ -1111,6 +1111,11 @@
     </button>
         </div>
 
+        <div class="all-note" id="all-note" hidden>
+          <b>The whole property, one booking.</b> Five cabins for up to 19 guests, plus the hot tub, sauna and clearing all to yourselves. One price, one checkout.
+          <span>Multi-cabin stays need 30 days' notice to cancel or change. Questions? Call or text <a href="tel:2692188914">269-218-8914</a>.</span>
+        </div>
+
         <!--
           Booking widget (Book N' Gather OwnerRez worker). main.js mounts it for the selected cabin.
           LIVE: set data-api below to your worker URL, put the real OwnerRez ids in CABINS in main.js,
@@ -1129,15 +1134,6 @@
              data-direct-note="No Airbnb or Vrbo service fees"
              data-max-pets="2"
              data-min-nights="2"></div>
-
-        <div class="group" id="group-panel" hidden>
-          <h3>Book all 5 cabins</h3>
-          <p>The whole property for up to 19 guests: five cabins, five fire pits, the hot tub and sauna, all to yourselves.</p>
-          <a class="btn btn-red btn-block" href="https://app.ownerrez.com/widgets/a4aec4a4d26940c192b3f935033c1d00?view=form" target="_blank" rel="noopener">Request your dates</a>
-          <div class="ct-row"><a class="btn btn-ghost" href="tel:2692188914">Call</a><a class="btn btn-ghost" href="sms:+12692188914">Text</a></div>
-          <p class="fine">269-218-8914, call or text</p>
-          <p class="fine">Multi-cabin stays need 30 days' notice to cancel or change.</p>
-        </div>
 
       </div>
     </aside>

@@ -177,6 +177,8 @@
     ["The Firefly",5,2,"assets/img/firefly-exterior.webp"],["The Driftwood Cabin",2,1,"assets/img/driftwood-exterior.webp"],
     ["The Hideout Cabin",2,1,"assets/img/hideout-exterior.webp"]
   ].map(([name, sleeps, beds, photo], i) => ({ id: 1000 + i, name, city: "Harbor Country", state: "MI", bedrooms: beds, bathrooms: 1, max_guests: sleeps, photo }));
+  // Whole-property listing (linked to the five cabins in OwnerRez): available only when every cabin is, priced as their sum.
+  SAMPLE.push({ id: 1005, name: "All 5 Cabins (Whole Property)", city: "Harbor Country", state: "MI", bedrooms: 8, bathrooms: 5, max_guests: 19, max_pets: 4, photo: "assets/img/hero-aerial.webp", whole: true });
 
   function mockApi(scope) {
     const pick = () => {
@@ -186,6 +188,14 @@
       return SAMPLE;
     };
     const quote = (p, s) => {
+      if (p.whole) {
+        const parts = SAMPLE.filter((c) => !c.whole).map((c) => quote(c, { ...s, adults: 1, children: 0 }));
+        const bad = parts.find((q) => !q.available);
+        if (bad) return { available: false, reason: bad.reason === "Booked for those dates" ? "One or more cabins are booked for those dates" : bad.reason };
+        const n = parts[0].nights, sum = (k) => parts.reduce((t, q) => t + q.charges[k].amount, 0);
+        const rate = Math.round(sum(0) / n), clean = sum(1), tax = Math.round(sum(2) * 100) / 100;
+        return { available: true, nights: n, avg_nightly: rate, total: rate * n + clean + tax, charges: [{ label: `${money(rate)} x ${n} nights`, amount: rate * n }, { label: "Cleaning fee (5 cabins)", amount: clean }, { label: "Taxes", amount: tax }] };
+      }
       const n = nights(s.arrival, s.departure);
       const seed = (p.id * 9301 + parse(s.arrival).getUTCDate() * 49297) % 233280 / 233280;
       if (seed < 0.18) return { available: false, reason: "Booked for those dates" };

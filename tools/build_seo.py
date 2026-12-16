@@ -141,7 +141,7 @@ def llms():
     L += ["## Cabins", ""]
     for c in CABINS:
         L.append(f"- {c['name']}: sleeps {c['sleeps']}; beds: {c['beds']}. {c['layout']} Best for: {c['best_for']}. Book: {SITE}/book.html#{c['key']}")
-    L.append(f"- All 5 cabins together: sleeps up to 19, the whole property for one group. Request: {SITE}/book.html#all or call or text {PHONE_DISPLAY}")
+    L.append(f"- All 5 cabins (whole property): sleeps up to 19, booked as one reservation with one checkout. Book: {SITE}/book.html#all")
     L += ["", "## Every cabin has", ""] + [f"- {a}" for a in P["every_cabin"]]
     L += ["", "## Shared on the property", ""] + [f"- {a}" for a in P["shared"]]
     L += ["", "## Location", "", f"{P['region']}." + (f" Address: {P['street']}, {P['locality']}, MI {P['postal'] or ''}." if P["street"] else ""), ""]
@@ -181,7 +181,7 @@ def openapi():
                  "contact": {"name": "Book N' Gather", "url": P["manager_url"]}},
         "servers": [{"url": API}],
         "paths": {
-            "/api/properties": {"get": {"operationId": "listCabins", "summary": "List the five cabins with ids, capacity and photo", "parameters": [scope],
+            "/api/properties": {"get": {"operationId": "listCabins", "summary": "List the bookable listings: the five cabins plus the whole-property listing (all 5 cabins, sleeps 19), with ids, capacity and photo", "parameters": [scope],
                                         "responses": {"200": {"description": "Cabins", "content": {"application/json": {"schema": {"type": "object", "properties": {"properties": {"type": "array", "items": prop}}}}}}}}},
             "/api/search": {"get": {"operationId": "searchAvailability", "summary": "Price every cabin for a stay; available ones first, cheapest first", "parameters": [scope] + stay_params,
                                     "responses": {"200": {"description": "Results", "content": {"application/json": {"schema": {"type": "object", "properties": {"results": {"type": "array", "items": {"allOf": [{"type": "object", "properties": {"property": prop}}, quote]}}}}}}}}}},
