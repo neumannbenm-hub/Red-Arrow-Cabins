@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Regenerates the machine-readable parts of the site from tools/site_data.py:
 JSON-LD in index.html / book.html / agents.html, agents.html itself, llms.txt,
-openapi.json, sitemap.xml and robots.txt.  Run from the repo root:  python3 tools/build_seo.py
+sitemap.xml and robots.txt.  Run from the repo root:  python3 tools/build_seo.py
 """
 import html, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from site_data import SITE, API, PHONE, PHONE_DISPLAY, UPDATED, PROPERTY as P, CABINS, FAQ, REVIEWS  # noqa: E402
+from site_data import SITE, PHONE, PHONE_DISPLAY, UPDATED, PROPERTY as P, CABINS, FAQ, REVIEWS  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 e = html.escape
@@ -132,12 +132,12 @@ def reviews_html(rs, full, indent):
 # ---------------- llms.txt ----------------
 def llms():
     L = [f"# {P['name']}", "", f"> {P['summary']} Five private log cabins (sleeping 2 to 5 each, 19 total) with a shared hot tub and cedar sauna. Dogs welcome. {P['season']} Professionally managed by Book N' Gather.", ""]
-    L += ["Book directly on this site to avoid Airbnb/Vrbo guest service fees. AI agents: read the agent page first; it explains how to check live availability and prices and how to hand a guest a secure checkout link.", ""]
+    L += ["Book directly on this site to avoid Airbnb/Vrbo guest service fees. AI agents: read the agent page first; it explains how to send a traveler to the right cabin's live booking calendar.", ""]
     L += ["## Key pages", "",
-          f"- [Information for AI agents]({SITE}/agents.html): facts, policies, booking API and rules for agents",
+          f"- [Information for AI agents]({SITE}/agents.html): facts, policies, booking links and rules for agents",
           f"- [Book a cabin]({SITE}/book.html): live availability, prices and checkout; add #acorn, #pine, #firefly, #driftwood, #hideout or #all to preselect",
           f"- [Home]({SITE}/): overview of the cabins and the area",
-          f"- [Booking API spec (OpenAPI)]({SITE}/openapi.json): machine-readable availability, quote and booking endpoints", ""]
+          ""]
     L += ["## Cabins", ""]
     for c in CABINS:
         L.append(f"- {c['name']}: sleeps {c['sleeps']}; beds: {c['beds']}. {c['layout']} Best for: {c['best_for']}. Book: {SITE}/book.html#{c['key']}")
@@ -157,46 +157,6 @@ def llms():
     return "\n".join(L)
 
 
-# ---------------- OpenAPI ----------------
-def openapi():
-    stay_params = [
-        {"name": "arrival", "in": "query", "required": True, "schema": {"type": "string", "format": "date"}, "description": "Check-in date, YYYY-MM-DD"},
-        {"name": "departure", "in": "query", "required": True, "schema": {"type": "string", "format": "date"}, "description": "Checkout date, YYYY-MM-DD"},
-        {"name": "adults", "in": "query", "schema": {"type": "integer", "minimum": 1, "default": 2}},
-        {"name": "children", "in": "query", "schema": {"type": "integer", "minimum": 0, "default": 0}},
-        {"name": "pets", "in": "query", "schema": {"type": "integer", "minimum": 0, "maximum": 2, "default": 0}},
-    ]
-    scope = {"name": "scope", "in": "query", "required": True, "schema": {"type": "string", "enum": ["collection:red-arrow"]}, "description": "Always collection:red-arrow for Red Arrow Cabins."}
-    prop = {"type": "object", "properties": {"id": {"type": "integer", "description": "OwnerRez property id"}, "name": {"type": "string"}, "bedrooms": {"type": "integer"}, "bathrooms": {"type": "number"}, "max_guests": {"type": "integer"}, "max_pets": {"type": "integer"}, "photo": {"type": "string"}, "url": {"type": "string"}}}
-    charge = {"type": "object", "properties": {"label": {"type": "string"}, "amount": {"type": "number"}, "type": {"type": "string"}}}
-    quote = {"type": "object", "properties": {"available": {"type": "boolean"}, "reason": {"type": "string", "description": "Why it is unavailable, when available is false"}, "total": {"type": "number", "description": "Total in USD including fees and taxes"}, "nights": {"type": "integer"}, "avg_nightly": {"type": "number"}, "charges": {"type": "array", "items": charge}, "security_deposit": {"type": "number"}}}
-    stay_body = {"type": "object", "required": ["scope", "property_id", "arrival", "departure"], "properties": {"scope": {"type": "string", "enum": ["collection:red-arrow"]}, "property_id": {"type": "integer"}, "arrival": {"type": "string", "format": "date"}, "departure": {"type": "string", "format": "date"}, "adults": {"type": "integer", "default": 2}, "children": {"type": "integer", "default": 0}, "pets": {"type": "integer", "default": 0}, "discount_code": {"type": "string"}}}
-    book_body = json.loads(json.dumps(stay_body))
-    book_body["required"] = stay_body["required"] + ["guest"]
-    book_body["properties"]["guest"] = {"type": "object", "required": ["first_name", "last_name", "email"], "properties": {"first_name": {"type": "string"}, "last_name": {"type": "string"}, "email": {"type": "string", "format": "email"}, "phone": {"type": "string"}}}
-    return {
-        "openapi": "3.1.0",
-        "info": {"title": "Red Arrow Cabins booking API", "version": "1.0.0",
-                 "description": "Live availability, prices and checkout links for Red Arrow Cabins, served by Book N' Gather's OwnerRez booking service. Read-only endpoints are safe to call. POST /api/book creates a reservation quote that holds the dates and returns a checkout link the guest must open to pay; call it only after the guest has explicitly confirmed the cabin, dates, guest count and total. Agents must never enter payment details. Usage rules: " + SITE + "/agents.html",
-                 "contact": {"name": "Book N' Gather", "url": P["manager_url"]}},
-        "servers": [{"url": API}],
-        "paths": {
-            "/api/properties": {"get": {"operationId": "listCabins", "summary": "List the bookable listings: the five cabins plus the whole-property listing (all 5 cabins, sleeps 19), with ids, capacity and photo", "parameters": [scope],
-                                        "responses": {"200": {"description": "Cabins", "content": {"application/json": {"schema": {"type": "object", "properties": {"properties": {"type": "array", "items": prop}}}}}}}}},
-            "/api/search": {"get": {"operationId": "searchAvailability", "summary": "Price every cabin for a stay; available ones first, cheapest first", "parameters": [scope] + stay_params,
-                                    "responses": {"200": {"description": "Results", "content": {"application/json": {"schema": {"type": "object", "properties": {"results": {"type": "array", "items": {"allOf": [{"type": "object", "properties": {"property": prop}}, quote]}}}}}}}}}},
-            "/api/alternatives": {"get": {"operationId": "suggestNearbyDates", "summary": "When requested dates are full, find the closest open stays of the same length", "parameters": [scope] + stay_params,
-                                          "responses": {"200": {"description": "Alternatives", "content": {"application/json": {"schema": {"type": "object", "properties": {"alternatives": {"type": "array", "items": {"type": "object", "properties": {"property": prop, "arrival": {"type": "string"}, "departure": {"type": "string"}, "shift": {"type": "integer"}, "total": {"type": "number"}, "avg_nightly": {"type": "number"}}}}}}}}}}}},
-            "/api/calendar": {"get": {"operationId": "getCabinCalendar", "summary": "Booked nights and nightly rates/minimum stays for one cabin", "parameters": [scope, {"name": "property_id", "in": "query", "required": True, "schema": {"type": "integer"}}],
-                                      "responses": {"200": {"description": "Calendar", "content": {"application/json": {"schema": {"type": "object", "properties": {"blocked": {"type": "array", "items": {"type": "string", "format": "date"}, "description": "Booked nights"}, "rates": {"type": "object", "additionalProperties": {"type": "object", "properties": {"r": {"type": "number", "description": "Nightly rate"}, "m": {"type": "integer", "description": "Minimum nights"}}}}}}}}}}}},
-            "/api/quote": {"post": {"operationId": "getQuote", "summary": "Exact price for one cabin and stay (nothing is saved)", "requestBody": {"required": True, "content": {"application/json": {"schema": stay_body}}},
-                                    "responses": {"200": {"description": "Quote", "content": {"application/json": {"schema": quote}}}}}},
-            "/api/book": {"post": {"operationId": "createCheckoutLink", "summary": "Hold the dates and get a secure checkout link for the guest (requires explicit guest consent)", "requestBody": {"required": True, "content": {"application/json": {"schema": book_body}}},
-                                   "responses": {"200": {"description": "Checkout link", "content": {"application/json": {"schema": {"type": "object", "properties": {"checkout_url": {"type": "string", "format": "uri"}, "quote_id": {"type": "integer"}}}}}}}}},
-        },
-    }
-
-
 # ---------------- agents.html ----------------
 def agents_page():
     rows = "\n".join(
@@ -208,7 +168,7 @@ def agents_page():
     T = open(os.path.join(ROOT, "tools", "agents.template.html"), encoding="utf-8").read()
     for k, v in {
         "{{SUMMARY}}": e(P["summary"]), "{{SEASON}}": e(P["season"]), "{{ADDRESS}}": e(addr), "{{PHONE}}": PHONE_DISPLAY, "{{PHONE_RAW}}": PHONE,
-        "{{CABIN_ROWS}}": rows, "{{DIST_ROWS}}": dist, "{{FAQ}}": faq, "{{API}}": API, "{{SITE}}": SITE, "{{UPDATED}}": UPDATED,
+        "{{CABIN_ROWS}}": rows, "{{DIST_ROWS}}": dist, "{{FAQ}}": faq, "{{SITE}}": SITE, "{{UPDATED}}": UPDATED,
         "{{EVERY_CABIN}}": e(", ".join(P["every_cabin"])), "{{SHARED}}": e(", ".join(P["shared"])),
         "{{CANCELLATION}}": e(P["cancellation"]), "{{DEPOSIT}}": e(P["deposit"]), "{{PETS}}": e(P["pets"]), "{{RULES}}": e(P["rules"]),
         "{{MIN_NIGHTS}}": str(P["min_nights"]),
@@ -261,7 +221,6 @@ if __name__ == "__main__":
     inject("book.html", graph())  # FAQPage only where every answer is visible (agents.html)
     inject("agents.html", graph([faq_node()]))
     write("llms.txt", llms())
-    write("openapi.json", json.dumps(openapi(), indent=2) + "\n")
     write("sitemap.xml", sitemap())
     write("robots.txt", ROBOTS)
-    print("generated: agents.html, llms.txt, openapi.json, sitemap.xml, robots.txt; JSON-LD in index.html, book.html, agents.html")
+    print("generated: agents.html, llms.txt, sitemap.xml, robots.txt; JSON-LD in index.html, book.html, agents.html")

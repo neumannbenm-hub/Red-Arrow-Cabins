@@ -2,14 +2,13 @@
 
 > A boutique retreat of five log cabins in Harbor Country, Michigan, 5 minutes from Warren Dunes State Park and less than a mile from local wineries. Five private log cabins (sleeping 2 to 5 each, 19 total) with a shared hot tub and cedar sauna. Dogs welcome. Open April 1 through November 30. Closed in winter. Professionally managed by Book N' Gather.
 
-Book directly on this site to avoid Airbnb/Vrbo guest service fees. AI agents: read the agent page first; it explains how to check live availability and prices and how to hand a guest a secure checkout link.
+Book directly on this site to avoid Airbnb/Vrbo guest service fees. AI agents: read the agent page first; it explains how to send a traveler to the right cabin's live booking calendar.
 
 ## Key pages
 
-- [Information for AI agents](https://redarrowcabins.com/agents.html): facts, policies, booking API and rules for agents
+- [Information for AI agents](https://redarrowcabins.com/agents.html): facts, policies, booking links and rules for agents
 - [Book a cabin](https://redarrowcabins.com/book.html): live availability, prices and checkout; add #acorn, #pine, #firefly, #driftwood, #hideout or #all to preselect
 - [Home](https://redarrowcabins.com/): overview of the cabins and the area
-- [Booking API spec (OpenAPI)](https://redarrowcabins.com/openapi.json): machine-readable availability, quote and booking endpoints
 
 ## Cabins
 

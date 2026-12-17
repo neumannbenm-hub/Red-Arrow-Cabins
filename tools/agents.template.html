@@ -4,11 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Information for AI Agents | Red Arrow Cabins</title>
-  <meta name="description" content="Facts, policies, live availability API and booking rules for AI assistants and agents helping travelers book Red Arrow Cabins in Harbor Country, Michigan.">
+  <meta name="description" content="Facts, policies, booking links and rules for AI assistants and agents helping travelers book Red Arrow Cabins in Harbor Country, Michigan.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="{{SITE}}/agents.html">
   <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM summary">
-  <link rel="service-desc" type="application/json" href="/openapi.json" title="Booking API (OpenAPI)">
   <link rel="icon" href="assets/img/logo.webp">
   <meta name="theme-color" content="#17352a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,7 +29,7 @@
     <nav class="links" aria-label="Main">
       <a href="index.html">Home</a>
       <a href="book.html">Book</a>
-      <a href="#api">API</a>
+      <a href="#booking">Booking</a>
       <a href="llms.txt">llms.txt</a>
     </nav>
     <a class="btn btn-red btn-sm" href="book.html"><span class="long">Book a cabin</span><span class="short">Book</span></a>
@@ -74,7 +73,7 @@
     <h2 id="policies">Policies</h2>
     <dl class="facts">
       <dt>Check-in / out</dt><dd>Check-in after 4:00 PM. Checkout by 11:00 AM.</dd>
-      <dt>Minimum stay</dt><dd>Usually {{MIN_NIGHTS}} nights. Each date's minimum is in the calendar API (<code>m</code>).</dd>
+      <dt>Minimum stay</dt><dd>Usually {{MIN_NIGHTS}} nights. Some dates need longer; the booking calendar shows it.</dd>
       <dt>Cancellation</dt><dd>{{CANCELLATION}}</dd>
       <dt>Deposit</dt><dd>{{DEPOSIT}}</dd>
       <dt>House rules</dt><dd>{{RULES}}</dd>
@@ -90,36 +89,20 @@
     </table></div>
   </section>
 
-  <section aria-labelledby="api">
-    <h2 id="api">Checking availability and booking</h2>
-    <p>Prices and availability change daily, so <strong>never quote a price from memory</strong>. Use one of these, in order of preference:</p>
+  <section aria-labelledby="booking">
+    <h2 id="booking">Checking availability and booking</h2>
+    <p>Prices and availability change daily, so <strong>never quote a price or say dates are open from memory</strong>. Bookings are taken through OwnerRez on this site.</p>
     <ol>
-      <li><strong>Send the traveler a link.</strong> <code>{{SITE}}/book.html#&lt;cabin&gt;</code> opens the booking page with that cabin selected (<code>acorn</code>, <code>pine</code>, <code>firefly</code>, <code>driftwood</code>, <code>hideout</code>, or <code>all</code> for the whole property). The traveler picks dates and pays there.</li>
-      <li><strong>Use the booking API</strong> if you can make HTTP requests. It is public, needs no key, and returns live OwnerRez prices including all fees and taxes. Spec: <a href="openapi.json">openapi.json</a>.</li>
-      <li><strong>Call or text {{PHONE}}</strong> for groups, special requests or anything not covered here.</li>
+      <li><strong>Send the traveler a link.</strong> <code>{{SITE}}/book.html#&lt;cabin&gt;</code> opens the booking page with that cabin's live calendar and booking form (<code>acorn</code>, <code>pine</code>, <code>firefly</code>, <code>driftwood</code>, <code>hideout</code>, or <code>all</code> for the whole property). The traveler picks dates, sees the full price and books there.</li>
+      <li><strong>Call or text {{PHONE}}</strong> for availability questions, groups, special requests or anything not covered here.</li>
     </ol>
-
-    <h3>API</h3>
-    <p>Base URL: <code>{{API}}</code>. Always pass <code>scope=collection:red-arrow</code>. Dates are <code>YYYY-MM-DD</code>.</p>
-    <div class="table-scroll"><table class="data api">
-      <thead><tr><th scope="col">Request</th><th scope="col">Returns</th></tr></thead>
-      <tbody>
-        <tr><td><code>GET /api/properties?scope=collection:red-arrow</code></td><td>The five cabins and the whole-property listing ("All 5 Cabins", sleeps 19) with their <code>id</code>, capacity and photo. Look up an <code>id</code> by name here.</td></tr>
-        <tr><td><code>GET /api/search?scope=collection:red-arrow&amp;arrival=2027-06-11&amp;departure=2027-06-13&amp;adults=2&amp;children=0&amp;pets=1</code></td><td>Every cabin priced for that stay: <code>available</code>, <code>total</code>, <code>avg_nightly</code>, <code>charges</code>, or a <code>reason</code> it can't be booked.</td></tr>
-        <tr><td><code>GET /api/alternatives?…same parameters…</code></td><td>When the dates are full, the nearest open stays of the same length.</td></tr>
-        <tr><td><code>GET /api/calendar?scope=collection:red-arrow&amp;property_id=ID</code></td><td>Booked nights (<code>blocked</code>) and per-night rate <code>r</code> and minimum stay <code>m</code>.</td></tr>
-        <tr><td><code>POST /api/quote</code> with <code>{scope, property_id, arrival, departure, adults, children, pets}</code></td><td>The exact price for one cabin. Nothing is saved.</td></tr>
-        <tr><td><code>POST /api/book</code> with the quote fields plus <code>guest: {first_name, last_name, email, phone}</code></td><td><code>{checkout_url, quote_id}</code>. Holds the dates and returns a secure OwnerRez checkout link.</td></tr>
-      </tbody>
-    </table></div>
 
     <h3>Rules for agents</h3>
     <ul class="rules-list">
-      <li>Read-only calls (<code>properties</code>, <code>search</code>, <code>alternatives</code>, <code>calendar</code>, <code>quote</code>) are always fine. Please keep them to what the traveler asked for.</li>
-      <li>Call <code>/api/book</code> only after the traveler has explicitly confirmed the cabin, dates, number of guests and pets, and the total you quoted them, and agreed to share their name and email.</li>
-      <li>Give the <code>checkout_url</code> to the traveler. <strong>The traveler pays there themselves.</strong> Never enter card details for them.</li>
+      <li>The traveler books and pays on the booking page themselves. Never enter card details for them.</li>
+      <li>Help the traveler pick the right cabin first: group size, private bedroom or open loft, accessibility, dogs.</li>
       <li>Tell the traveler about the season (April 1 to November 30), the open lofts with no doors (Acorn, and the twin lofts in Pine and Firefly), the 25+ primary renter rule and the cancellation policy before they book.</li>
-      <li>For a group of more than 5, use the whole-property listing: it books all five cabins as one reservation with one checkout, exactly like a single cabin (or send the traveler to <a href="book.html#all">book.html#all</a>). For two to four cabins, call or text the team.</li>
+      <li>For a group of more than 5, use the whole-property listing (<a href="book.html#all">book.html#all</a>): all five cabins for up to 19 guests, booked as one reservation. For two to four cabins, call or text the team.</li>
     </ul>
   </section>
 
@@ -142,7 +125,6 @@
     <h2 id="resources">Machine-readable resources</h2>
     <ul>
       <li><a href="llms.txt">/llms.txt</a>: this information as Markdown</li>
-      <li><a href="openapi.json">/openapi.json</a>: OpenAPI 3.1 spec of the booking API</li>
       <li><a href="sitemap.xml">/sitemap.xml</a> and <a href="robots.txt">/robots.txt</a> (all AI crawlers are allowed)</li>
       <li>Schema.org JSON-LD on every page: LodgingBusiness, an Accommodation for each cabin, and Book N' Gather as the managing Organization. This page also has FAQPage.</li>
     </ul>

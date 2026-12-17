@@ -7,7 +7,6 @@
   <meta name="description" content="Five log cabins in Harbor Country, Michigan, 5 minutes from Warren Dunes and less than a mile from wineries. Hot tub, sauna, TVs, fast Wi-Fi, dogs welcome. Book one cabin or all five, direct with no booking-site fees.">
   <link rel="canonical" href="https://redarrowcabins.com/">
   <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM summary">
-  <link rel="service-desc" type="application/json" href="/openapi.json" title="Booking API (OpenAPI)">
   <link rel="icon" href="assets/img/logo.webp">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://redarrowcabins.com/">
@@ -866,25 +865,17 @@
     <h1>Your cabin in the woods, 5 minutes from Warren Dunes</h1>
     <p class="lede">Five cozy log cabins with a hot tub, cedar sauna and a fire pit at every porch. Bring the dog. Bring the whole crew.</p>
 
-    <div class="hero-search" id="search">
-      <!--
-        Live search across all five cabins. LIVE: add data-api="https://<your-worker>.workers.dev" and
-        define "red-arrow" in the worker's COLLECTIONS. PREVIEW: no data-api = sample prices.
-      -->
-      <div data-bng-booking
-           data-scope="collection:red-arrow"
-           data-accent="#17352a"
-           data-gold="#c8372d"
-           data-soft="#f3f5f2"
-           data-font="Inter, system-ui, sans-serif"
-           data-heading-font="Bitter, Georgia, serif"
-           data-policy="Dogs welcome"
-           data-phone="269-218-8914"
-           data-direct-note="No Airbnb or Vrbo service fees"
-           data-max-pets="2"
-           data-min-nights="2"
-           data-load-fonts="false"></div>
-    </div>
+    <nav class="hero-search pick" id="search" aria-label="Choose a cabin">
+      <p class="pick-t">Choose a cabin to see dates and prices</p>
+      <div class="pick-row">
+        <a href="book.html#acorn"><b>Acorn</b><span>Sleeps 5</span></a>
+        <a href="book.html#pine"><b>Pine</b><span>Sleeps 5</span></a>
+        <a href="book.html#firefly"><b>Firefly</b><span>Sleeps 5</span></a>
+        <a href="book.html#driftwood"><b>Driftwood</b><span>Sleeps 2</span></a>
+        <a href="book.html#hideout"><b>Hideout</b><span>Sleeps 2</span></a>
+        <a class="all" href="book.html#all"><b>All 5 cabins</b><span>Sleeps 19</span></a>
+      </div>
+    </nav>
 
     <ul class="hero-trust">
       <li><svg class="i"><use href="#i-tag"/></svg>No booking-site fees</li>
@@ -1056,8 +1047,6 @@
   <a class="btn btn-red" href="#search" data-search>Check dates</a>
 </div>
 
-<!-- LIVE: replace with https://<your-worker>.workers.dev/widget.js -->
-<script src="assets/bng-widget.js" defer></script>
 <script src="main.js" defer></script>
 </body>
 </html>

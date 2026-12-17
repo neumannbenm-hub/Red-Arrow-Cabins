@@ -7,7 +7,6 @@
   <meta name="description" content="Five log cabins in Harbor Country, Michigan, 5 minutes from Warren Dunes and less than a mile from wineries. Hot tub, sauna, TVs, fast Wi-Fi, dogs welcome. Book one cabin or all five, direct with no booking-site fees.">
   <link rel="canonical" href="https://redarrowcabins.com/book.html">
   <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM summary">
-  <link rel="service-desc" type="application/json" href="/openapi.json" title="Booking API (OpenAPI)">
   <link rel="icon" href="assets/img/logo.webp">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://redarrowcabins.com/book.html">
@@ -1116,24 +1115,11 @@
           <span>Multi-cabin stays need 30 days' notice to cancel or change. Questions? Call or text <a href="tel:2692188914">269-218-8914</a>.</span>
         </div>
 
-        <!--
-          Booking widget (Book N' Gather OwnerRez worker). main.js mounts it for the selected cabin.
-          LIVE: set data-api below to your worker URL, put the real OwnerRez ids in CABINS in main.js,
-                and load widget.js from the worker (bottom of this page).
-          PREVIEW: with no data-api it shows sample prices.
-        -->
-        <div id="widget-slot"
-             data-api=""
-             data-accent="#17352a"
-             data-gold="#c8372d"
-             data-soft="#f3f5f2"
-             data-font="Inter, system-ui, sans-serif"
-             data-heading-font="Bitter, Georgia, serif"
-             data-policy="Dogs welcome"
-             data-phone="269-218-8914"
-             data-direct-note="No Airbnb or Vrbo service fees"
-             data-max-pets="2"
-             data-min-nights="2"></div>
+        <!-- OwnerRez booking widget for the selected cabin. main.js swaps it when the guest picks another cabin. -->
+        <div class="or-card">
+          <div id="widget-slot" class="or-slot" aria-live="polite"></div>
+          <p class="or-help">Pick your dates and guests above to see the full price, then book or send a question. <a id="or-direct" href="https://app.ownerrez.com/widgets/4429562dccf74b68a5e67076a71eeffa" target="_blank" rel="noopener">Form not loading? Open it here</a>.</p>
+        </div>
 
       </div>
     </aside>
@@ -1175,8 +1161,9 @@
   <button class="nav-btn next" id="next" aria-label="Next photo">&#8250;</button>
 </dialog>
 
-<!-- LIVE: replace with https://<your-worker>.workers.dev/widget.js -->
-<script src="assets/bng-widget.js" defer></script>
+<!-- OwnerRez widgets: main.js decides which one to load. -->
+<script>window.OwnerRez = { skipLoadDefaultWidgets: true };</script>
+<script src="https://app.ownerrez.com/widget.js" defer></script>
 <script src="main.js" defer></script>
 </body>
 </html>

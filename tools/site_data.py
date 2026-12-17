@@ -2,7 +2,6 @@
 Run `python3 tools/build_seo.py` after editing to regenerate JSON-LD blocks and llms.txt."""
 
 SITE = "https://redarrowcabins.com"
-API = "https://api.redarrowcabins.com"  # Book N' Gather booking worker. See README "Go live".
 PHONE = "+1-269-218-8914"
 PHONE_DISPLAY = "269-218-8914"
 UPDATED = "2026-12-16"

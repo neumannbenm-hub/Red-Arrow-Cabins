@@ -1,15 +1,14 @@
 {
-  // ---- Cabins. LIVE: replace each id with the cabin's numeric OwnerRez property id. ----
+  // ---- Cabins. `property` and `widget` are the OwnerRez Booking/Inquiry widget codes (OwnerRez > Settings > Widgets). ----
   const CABINS = [
-    { id: 1000, key: "acorn", name: "The Acorn", sleeps: 5, beds: "1 king, 1 full, 1 twin", img: "acorn-living", note: "Biggest living room, wood-burning stove, two open lofts joined by a catwalk.", tags: ["Wood stove", "Full-size fridge"] },
-    { id: 1001, key: "pine", name: "The Pine", sleeps: 5, beds: "Private queen room + 3 twins in loft", img: "pine-exterior", note: "Wheelchair accessible, with a private bedroom downstairs and an open loft.", tags: ["Accessible", "Private bedroom"] },
-    { id: 1002, key: "firefly", name: "The Firefly", sleeps: 5, beds: "Private queen room + 3 twins in loft", img: "firefly-exterior", note: "A private queen bedroom plus a bright loft with three twins.", tags: ["Private bedroom", "Bright loft"] },
-    { id: 1003, key: "driftwood", name: "The Driftwood", sleeps: 2, beds: "Queen in a private bedroom", img: "driftwood-exterior", note: "A couples' hideaway with a cozy living area and kitchenette.", tags: ["Couples"] },
-    { id: 1004, key: "hideout", name: "The Hideout", sleeps: 2, beds: "Queen in a private bedroom", img: "hideout-exterior", note: "A romantic retreat with a table for four and a wraparound porch.", tags: ["Couples"] },
+    { key: "acorn", property: "b6417fd2771a4efeaecdb84625dfa98e", widget: "4429562dccf74b68a5e67076a71eeffa", name: "The Acorn", sleeps: 5, beds: "1 king, 1 full, 1 twin", img: "acorn-living", note: "Biggest living room, wood-burning stove, two open lofts joined by a catwalk.", tags: ["Wood stove", "Full-size fridge"] },
+    { key: "pine", property: "d7c3cbabf7a3422e9feb595d91a6464f", widget: "b5224c08f73e43ad95491420591774fb", name: "The Pine", sleeps: 5, beds: "Private queen room + 3 twins in loft", img: "pine-exterior", note: "Wheelchair accessible, with a private bedroom downstairs and an open loft.", tags: ["Accessible", "Private bedroom"] },
+    { key: "firefly", property: "534547af50a14917b6685ab0748df0f2", widget: "f3eaef2a7f5a43788eae5d7557601ab8", name: "The Firefly", sleeps: 5, beds: "Private queen room + 3 twins in loft", img: "firefly-exterior", note: "A private queen bedroom plus a bright loft with three twins.", tags: ["Private bedroom", "Bright loft"] },
+    { key: "driftwood", property: "8a0e8f080f814bea8d0d888a7a564fa2", widget: "ae4dc7b9150f4988912ab0a9d3918a8a", name: "The Driftwood", sleeps: 2, beds: "Queen in a private bedroom", img: "driftwood-exterior", note: "A couples' hideaway with a cozy living area and kitchenette.", tags: ["Couples"] },
+    { key: "hideout", property: "64739340f6f64d84bf0fbe6f0e3908b9", widget: "ad322ab71a184d1d81f308135b1d526a", name: "The Hideout", sleeps: 2, beds: "Queen in a private bedroom", img: "hideout-exterior", note: "A romantic retreat with a table for four and a wraparound porch.", tags: ["Couples"] },
   ];
-  // The whole property is its own OwnerRez listing, linked to the five cabins so a booking on either blocks the other.
-  // LIVE: replace with that listing's numeric OwnerRez property id.
-  const ALL = { id: 1005, key: "all", name: "All 5 cabins", sleeps: 19 };
+  // "Harbor Country Cabin Collection": the OwnerRez listing for all five cabins together (up to 19 guests).
+  const ALL = { key: "all", name: "All 5 cabins", sleeps: 19, property: "0b7c4ccaace84e89acdd25d3594e43fb", widget: "4720acc6322f4d8d865938f8f090cbec" };
 
   const PHOTOS = [
     ["hero-aerial", "The cabins from above"],
@@ -67,16 +66,6 @@
     };
     document.addEventListener("click", (e) => { if (e.target.closest("[data-search]")) { e.preventDefault(); go(); } });
 
-    // Give search results a solid panel so they don't sit on the hero photo.
-    const host = search.querySelector("[data-bng-booking]");
-    const watch = () => {
-      if (!host.shadowRoot) return setTimeout(watch, 100);
-      const update = () => search.classList.toggle("has-results", !!host.shadowRoot.querySelector(".meta, .empty, .err, .cards"));
-      new MutationObserver(update).observe(host.shadowRoot, { childList: true, subtree: true });
-      update();
-    };
-    watch();
-
     const bar = $("#mbar");
     new IntersectionObserver(([en]) => bar.classList.toggle("show", !en.isIntersecting)).observe(search);
   }
@@ -105,23 +94,20 @@
     if (scroll) toBook();
   }
 
-  // Mount the booking widget for one cabin, keeping any dates the guest already picked.
+  // Load the OwnerRez booking widget for one cabin (it draws its own form in an iframe).
   function mount(cabin) {
-    const old = slot.firstElementChild;
-    const prev = old && old.__bng ? { ...old.__bng.s } : null;
     const el = document.createElement("div");
-    el.setAttribute("data-bng-booking", "");
-    for (const [k, v] of Object.entries(slot.dataset)) if (v) el.dataset[k] = v;
-    el.dataset.scope = `property:${cabin.id}`;
-    el.dataset.loadFonts = "false";
+    el.className = "ownerrez-widget";
+    el.setAttribute("data-propertyId", cabin.property);
+    el.setAttribute("data-widgetId", cabin.widget);
+    el.setAttribute("data-widget-type", "Booking/Inquiry");
     slot.replaceChildren(el);
-    if (window.BngBooking) window.BngBooking.mount();
-    if (prev && el.__bng) {
-      prev.adults = Math.min(prev.adults, cabin.sleeps);
-      prev.children = Math.min(prev.children, Math.max(0, cabin.sleeps - prev.adults));
-      el.__bng.s = prev;
-      if (prev.arrival) el.__bng.viewMonth = prev.arrival.slice(0, 7) + "-01";
-    }
+    $("#or-direct").href = `https://app.ownerrez.com/widgets/${cabin.widget}`;
+    const load = (tries = 0) => {
+      if (window.OwnerRez && window.OwnerRez.loadWidgets) window.OwnerRez.loadWidgets("ownerrez-widget");
+      else if (tries < 50) setTimeout(() => load(tries + 1), 100);
+    };
+    load();
   }
 
   function toBook() {
